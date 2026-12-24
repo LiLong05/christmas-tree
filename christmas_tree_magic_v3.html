@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-script: 'Great Vibes', 'Dancing Script', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #040711;
+  color: #fff;
+  font-family: var(--font-serif);
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+button, input {
+  font-family: var(--font-serif);
+}
+
+/* ==================== THANH ĐIỀU KHIỂN NHẠC & ÂM LƯỢNG ==================== */
+.musicBar {
+  position: fixed;
+  top: calc(12px + var(--safe-top));
+  right: calc(14px + var(--safe-right));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 242, 0.42);
+  background: rgba(34, 8, 16, 0.66);
+  color: #fff5fb;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 18px rgba(255, 145, 205, 0.2);
+}
+#musicToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff5fb;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+#musicToggleBtn:hover { opacity: 0.88; }
+.eqBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eqBars i {
+  display: block;
+  width: 2.5px;
+  background: #ffbbe0;
+  border-radius: 2px;
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+.eqBars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.eqBars i:nth-child(2) { height: 11px; animation-delay: 0.22s; }
+.eqBars i:nth-child(3) { height: 7px; animation-delay: 0.45s; }
+#musicToggleBtn.muted .eqBars i {
+  animation: none;
+  height: 3px;
+  opacity: 0.45;
+}
+@keyframes eqBounce {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+.volDivider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 222, 240, 0.3);
+}
+.volumeControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#volIconBtn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #ffe8f5;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+#volumeSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 78px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9fd6 30%, rgba(255, 255, 255, 0.24) 30%);
+  outline: none;
+  cursor: pointer;
+}
+#volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff8fc;
+  border: 1.5px solid #ff85c8;
+  box-shadow: 0 0 8px rgba(255, 160, 215, 0.85);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+#volumeSlider::-webkit-slider-thumb:hover { transform: scale(1.16); }
+#volumeSlider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff8fc;
+  border: 1.5px solid #ff85c8;
+  box-shadow: 0 0 8px rgba(255, 160, 215, 0.85);
+  cursor: pointer;
+}
+#volPercent {
+  min-width: 32px;
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffe4f3;
+  letter-spacing: 0.3px;
+}
+/* Trên iOS Safari, Apple khóa chỉnh volume bằng JS -> ẩn thanh trượt để gọn và tránh gây hiểu nhầm */
+body.isIOS #volumeSlider,
+body.isIOS #volPercent {
+  display: none;
+}
+
+/* ==================== CẢNH 1: NỀN ĐỎ GIÁNG SINH ==================== */
+#scene1 {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(242, 42, 42, 0.35) 0%, rgba(190, 12, 22, 0) 52%),
+    radial-gradient(circle at 50% 42%, #c90f1c 0%, #9b0713 58%, #67020a 100%);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#scene1.hidden {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+#snowRed {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.topFrostDecor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(-22px);
+  animation: dropIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  transition: opacity 0.3s ease;
+}
+.topFrostDecor svg {
+  width: min(490px, 48vw);
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(72, 0, 8, 0.35));
+}
+@keyframes dropIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.s1Center {
+  position: relative;
+  z-index: 5;
+  width: min(680px, 92vw);
+  margin: calc(clamp(54px, 10dvh, 118px) + var(--safe-top)) auto 14px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.95s ease 0.35s forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.s1Center h1 {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(42px, 7vw, 84px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow:
+    0 2px 12px rgba(255, 240, 210, 0.55),
+    0 5px 18px rgba(82, 0, 8, 0.5);
+}
+.s1Center .s1Sub {
+  margin: 10px auto 0;
+  max-width: 590px;
+  font-size: clamp(14.5px, 1.85vw, 20.5px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.25px;
+  color: rgba(255, 246, 242, 0.95);
+  text-shadow: 0 2px 10px rgba(72, 0, 8, 0.55);
+}
+
+.s1InputBox {
+  margin: clamp(14px, 2.5dvh, 22px) auto 0;
+  width: min(510px, 96%);
+  padding: 13px 15px 11px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(164, 24, 34, 0.58), rgba(114, 10, 20, 0.66));
+  border: 1.5px solid rgba(255, 224, 165, 0.62);
+  box-shadow:
+    0 14px 32px rgba(56, 0, 6, 0.42),
+    inset 0 1px 0 rgba(255, 242, 212, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.s1InputRow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.s1NameInput {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 222, 150, 0.85);
+  background: rgba(255, 253, 248, 0.97);
+  color: #6b0815;
+  font-size: clamp(16px, 2vw, 18px); /* >= 16px ngăn iOS tự zoom khi chạm vào ô nhập */
+  font-weight: 600;
+  outline: none;
+  box-shadow: inset 0 2px 5px rgba(120, 30, 20, 0.12);
+  transition: box-shadow 0.2s ease;
+}
+.s1NameInput::placeholder {
+  color: #a66f6c;
+  font-weight: 500;
+}
+.s1NameInput:focus {
+  box-shadow: 0 0 0 3px rgba(255, 225, 138, 0.45);
+}
+.s1NameInput.shake {
+  animation: shake 0.38s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+.s1PhotoBtn {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 224, 152, 0.82);
+  background: linear-gradient(180deg, #b81523, #820813);
+  color: #fff8e6;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(55, 0, 8, 0.35);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.s1PhotoBtn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.s1PhotoBtn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.s1Meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffedc8;
+}
+.s1PreviewStrip {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.s1PreviewStrip img {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1.5px solid #ffe7a8;
+}
+
+.villageWrap {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: riseVillage 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+@keyframes riseVillage {
+  to { opacity: 1; transform: translateY(0); }
+}
+.villageSvg {
+  width: 100%;
+  height: clamp(165px, 29dvh, 300px);
+  display: block;
+}
+
+.windmillBlades {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinMill 24s linear infinite;
+}
+@keyframes spinMill {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#giftSackBtn {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+#giftSackBtn:hover {
+  transform: translateY(-5px) scale(1.045);
+  filter: drop-shadow(0 0 14px rgba(255, 224, 128, 0.92));
+}
+#giftSackBtn.ready {
+  animation: sleighInvite 1.6s ease-in-out infinite;
+}
+#giftSackBtn.ready .sleighHalo {
+  opacity: 0.95;
+}
+@keyframes sleighInvite {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.04); }
+}
+.badgeFloat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: badgeBob 2.2s ease-in-out infinite;
+}
+@keyframes badgeBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ==================== CẢNH 2 & 3: BẦU TRỜI SAO + SAO BĂNG + TUYẾT + CÂY THÔNG ==================== */
+#nightStage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background:
+    radial-gradient(ellipse at 44% 40%, rgba(28, 56, 86, 0.36) 0%, rgba(11, 18, 36, 0.84) 50%, #03050d 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s ease, visibility 0.9s;
+  overflow: hidden;
+}
+#nightStage.active {
+  opacity: 1;
+  visibility: visible;
+}
+#nightCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#introGreeting {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.95s ease, transform 0.95s ease;
+}
+#introGreeting.show {
+  opacity: 1;
+  transform: scale(1);
+}
+#introGreeting.dissolve {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  transition: opacity 0.85s ease, transform 0.85s ease, filter 0.85s ease;
+}
+#introGreeting .introTop {
+  font-family: var(--font-script);
+  font-size: clamp(40px, 8vw, 76px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #fff8fd;
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.92),
+    0 0 28px rgba(255, 175, 224, 0.72),
+    0 0 54px rgba(155, 195, 255, 0.42);
+  margin-bottom: 6px;
+}
+#introGreeting .introName {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 6vw, 60px);
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #ffffff;
+  max-width: 92vw;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 26px rgba(175, 220, 255, 0.72),
+    0 0 52px rgba(255, 155, 215, 0.45);
+}
+
+#treeViewport {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+#photoOrbit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.floatingPhoto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(54px, 7.6vmin, 94px);
+  height: clamp(54px, 7.6vmin, 94px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: clamp(11px, 2vmin, 16px);
+  border: 1.5px solid rgba(255, 218, 240, 0.56);
+  box-shadow:
+    0 0 10px rgba(255, 172, 220, 0.42),
+    0 0 24px rgba(235, 108, 185, 0.25);
+  background: #140819;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-origin: center center;
+}
+#treeCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* Chữ viết nét dần từng chữ — tự đổi vị trí giữa màn hình ngang & dọc bằng class .portraitLayout */
+#treeGlowMessage {
+  position: absolute;
+  top: 46%;
+  right: clamp(16px, 5.5vw, 110px);
+  transform: translateY(-50%);
+  z-index: 5;
+  width: min(460px, 44vw);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+#treeGlowMessage.portraitLayout {
+  top: calc(54px + var(--safe-top));
+  right: auto;
+  left: 50%;
+  width: min(370px, 88vw);
+  transform: translateX(-50%);
+}
+#treeGlowMessage.show { opacity: 1; }
+#treeGlowMessage .handwriteSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+#treeGlowMessage.done .handwriteSvg {
+  animation: svgBreath 3.2s ease-in-out infinite alternate;
+}
+@keyframes svgBreath {
+  from {
+    filter: drop-shadow(0 0 8px rgba(255, 175, 225, 0.65)) drop-shadow(0 0 22px rgba(240, 110, 190, 0.35));
+  }
+  to {
+    filter: drop-shadow(0 0 13px rgba(255, 200, 236, 0.95)) drop-shadow(0 0 34px rgba(245, 120, 198, 0.62));
+  }
+}
+#treeGlowMessage .glowSparkle {
+  position: absolute;
+  color: #fff6fc;
+  font-size: 13px;
+  text-shadow: 0 0 10px #fff, 0 0 18px #ff9fd6;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+#treeGlowMessage.done .glowSparkle {
+  animation: sparkTwinkle 2.2s ease-in-out infinite alternate;
+}
+#treeGlowMessage .sp1 { top: -8px; left: 10%; animation-delay: 0s; }
+#treeGlowMessage .sp2 { top: 8px; right: 6%; animation-delay: 0.7s; font-size: 10px; }
+#treeGlowMessage .sp3 { bottom: 2px; left: 18%; animation-delay: 1.3s; font-size: 11px; }
+#treeGlowMessage .sp4 { bottom: 10px; right: 12%; animation-delay: 0.4s; }
+
+@keyframes sparkTwinkle {
+  from { opacity: 0.25; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1.22); }
+}
+
+#treeHud {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  width: min(94vw, 680px);
+}
+#treeHint {
+  font-size: clamp(13.5px, 1.7vw, 15.5px);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: rgba(255, 230, 245, 0.92);
+  text-shadow: 0 0 12px rgba(255, 145, 210, 0.65);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  text-align: center;
+  padding: 0 8px;
+}
+#treeHint.show { opacity: 1; }
+#treeControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#treeControls.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.glassBtn {
+  border: 1px solid rgba(255, 215, 238, 0.55);
+  border-radius: 999px;
+  padding: 7px 17px;
+  color: #fff7fc;
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  background: linear-gradient(120deg, rgba(224, 62, 134, 0.88), rgba(164, 42, 152, 0.9));
+  box-shadow: 0 0 24px rgba(255, 125, 195, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, filter 0.2s ease;
+  white-space: nowrap;
+}
+.glassBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+.glassBtn.subtle {
+  background: rgba(18, 12, 32, 0.7);
+  border-color: rgba(255, 195, 232, 0.34);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* ==================== CẢNH 4: THIỆP THƯ GIÁNG SINH ĐỎ + GÕ TỪNG CHỮ ==================== */
+#scene4 {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: calc(56px + var(--safe-top)) 14px calc(20px + var(--safe-bottom));
+  background:
+    radial-gradient(circle at 50% 50%, rgba(145, 10, 32, 0.93) 0%, rgba(72, 4, 16, 0.98) 64%, #280208 100%);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#scene4.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+#cardSnow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.letterPoster {
+  position: relative;
+  z-index: 2;
+  width: min(445px, 94vw);
+  min-height: min(630px, 84dvh);
+  margin: auto 0;
+  border-radius: 22px;
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 175, 195, 0.25), transparent 55%),
+    linear-gradient(180deg, #9d0b28 0%, #c81938 44%, #890920 100%);
+  border: 2px solid rgba(255, 224, 155, 0.48);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 60px rgba(255, 120, 145, 0.22);
+  overflow: hidden;
+}
+.posterGarland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  pointer-events: none;
+}
+.posterHeader {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 22px;
+}
+.posterHeader .merry {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: 700;
+  letter-spacing: 7px;
+  color: #fff6e8;
+  text-shadow: 0 2px 10px rgba(85, 0, 14, 0.55);
+}
+.posterHeader .christmas {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(46px, 9vw, 70px);
+  line-height: 0.98;
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(70, 0, 14, 0.55), 0 0 26px rgba(255, 232, 185, 0.5);
+}
+
+.letterStage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 10px 0 8px;
+  padding: 0 6px 26px;
+}
+.letterBackdropPine {
+  position: absolute;
+  inset: -14px -8px 4px;
+  z-index: 1;
+  pointer-events: none;
+}
+.parchment {
+  position: relative;
+  z-index: 2;
+  width: 84%;
+  min-height: 235px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f9ecd2 100%);
+  color: #5b1d1d;
+  border: 2px solid #e6c68f;
+  box-shadow: 0 12px 28px rgba(56, 4, 12, 0.42);
+  text-align: left;
+}
+.parchmentHead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(17.5px, 2.5vw, 20px);
+  color: #a41326;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(164, 19, 38, 0.26);
+  padding-bottom: 5px;
+}
+.parchmentText {
+  font-family: var(--font-serif);
+  font-size: clamp(15.5px, 2.2vw, 17px);
+  font-weight: 600;
+  line-height: 1.58;
+  color: #4f1d1d;
+  white-space: pre-line;
+  min-height: 145px;
+}
+.typeCursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #b51428;
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: blink 0.75s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.letterMascots {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.letterMascots svg {
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(45, 0, 10, 0.45));
+}
+.posterActions {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+.posterBtn {
+  border: 1px solid rgba(255, 232, 180, 0.55);
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: rgba(78, 4, 18, 0.74);
+  color: #fff6e2;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.posterBtn:hover {
+  background: rgba(118, 10, 28, 0.9);
+  transform: translateY(-1px);
+}
+
+/* ==================== RESPONSIVE THEO TỪNG KÍCH THƯỚC THIẾT BỊ ==================== */
+@media (max-width: 720px) {
+  .musicBar {
+    top: calc(10px + var(--safe-top));
+    right: calc(10px + var(--safe-right));
+    padding: 5px 10px;
+    gap: 7px;
+  }
+  #musicLabel { display: none; }
+  #volumeSlider { width: 62px; }
+  .s1Center {
+    margin-top: calc(56px + var(--safe-top));
+  }
+  .s1InputRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .s1PhotoBtn {
+    width: 100%;
+    padding: 9px 14px;
+  }
+  .villageSvg {
+    height: clamp(160px, 28dvh, 225px);
+  }
+  .parchment {
+    width: 90%;
+    padding-bottom: 42px;
+  }
+  .letterMascots .mascotSnowman { width: 76px; }
+  .letterMascots .mascotSanta { width: 92px; }
+}
+
+/* Màn hình chiều cao ngắn (điện thoại xoay ngang hoặc đang mở bàn phím ảo) */
+@media (max-height: 560px) {
+  .topFrostDecor { opacity: 0.45 !important; }
+  .topFrostDecor svg { width: min(260px, 34vw); }
+  .s1Center {
+    margin-top: calc(36px + var(--safe-top));
+    margin-bottom: 6px;
+  }
+  .s1Center h1 { font-size: clamp(32px, 6.2dvh, 48px); }
+  .s1Center .s1Sub {
+    margin-top: 4px;
+    font-size: 13.5px;
+  }
+  .s1InputBox {
+    margin-top: 10px;
+    padding: 9px 12px 8px;
+  }
+  .s1InputRow { flex-direction: row; }
+  .s1PhotoBtn { width: auto; padding: 8px 12px; font-size: 14px; }
+  .s1NameInput { padding: 8px 12px; }
+  .villageSvg { height: clamp(120px, 34dvh, 175px); }
+  #treeHud { bottom: calc(8px + var(--safe-bottom)); gap: 4px; }
+  #treeHint { font-size: 12.5px; }
+  .glassBtn { padding: 5px 13px; font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+  .s1Center h1 { font-size: 38px; }
+  .s1Sub br { display: none; }
+  .glassBtn { padding: 6px 13px; font-size: 13.5px; }
+  .letterPoster { padding: 18px 12px 16px; }
+  .parchment { width: 94%; min-height: 210px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Tự đọc file nhạc trong thư mục code (hỗ trợ cả tên gốc lẫn music.mp3 khi deploy) -->
+<audio id="bgMusic" preload="auto" playsinline>
+  <source src="./Mariah Carey - All I Want for Christmas Is You (Make My Wish Come True Edition).mp3" type="audio/mpeg">
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Thanh điều khiển bật/tắt nhạc & kéo to/nhỏ âm lượng (mặc định 30%) -->
+<div class="musicBar" id="musicBar">
+  <button type="button" id="musicToggleBtn" class="muted" onclick="toggleChristmasMusic()" aria-label="Bật hoặc tắt nhạc">
+    <span class="eqBars"><i></i><i></i><i></i></span>
+    <span id="musicLabel">Nhạc Giáng Sinh</span>
+  </button>
+  <span class="volDivider" aria-hidden="true"></span>
+  <div class="volumeControl">
+    <button type="button" id="volIconBtn" onclick="toggleMuteVolume()" title="Tắt / Bật tiếng" aria-label="Tắt hoặc bật tiếng">🔉</button>
+    <input type="range" id="volumeSlider" min="0" max="100" value="30" aria-label="Chỉnh âm lượng nhạc">
+    <span id="volPercent">30%</span>
+  </div>
+</div>
+
+<!-- ==================== CẢNH 1: NỀN ĐỎ GIÁNG SINH ==================== -->
+<section id="scene1">
+  <canvas id="snowRed"></canvas>
+
+  <div class="topFrostDecor" aria-hidden="true">
+    <svg viewBox="0 0 490 210">
+      <defs>
+        <linearGradient id="frostCloud" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="70%" stop-color="#e3eff7"/>
+          <stop offset="100%" stop-color="#c3d9ea"/>
+        </linearGradient>
+        <linearGradient id="frostLeaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="55%" stop-color="#d7e8f4"/>
+          <stop offset="100%" stop-color="#a8c6dc"/>
+        </linearGradient>
+      </defs>
+      <path d="M-10,-8 L390,-8 C372,26 336,34 302,18 C280,52 224,56 196,24 C168,72 104,76 74,44 C48,88 12,84 -10,66 Z" fill="url(#frostCloud)" opacity="0.95"/>
+      <g stroke="#e9f4fb" stroke-linecap="round">
+        <path d="M22,0 L98,136" stroke="#b6d0e3" stroke-width="4.5"/>
+        <path d="M36,24 L10,48 M44,38 L14,68 M54,54 L20,88 M64,72 L30,108 M74,90 L44,124 M84,108 L60,136" stroke="#ffffff" stroke-width="3.2"/>
+        <path d="M38,22 L76,20 M48,40 L90,38 M58,58 L104,58 M68,78 L114,80 M78,96 L118,104 M88,114 L114,128" stroke="#dfeef8" stroke-width="3"/>
+      </g>
+      <g fill="url(#frostLeaf)" stroke="#ffffff" stroke-width="1">
+        <path d="M126,0 C134,42 152,82 178,118 C166,86 150,48 142,0 Z"/>
+        <ellipse cx="136" cy="54" rx="18" ry="6.5" transform="rotate(-48 136 54)"/>
+        <ellipse cx="152" cy="84" rx="17" ry="6" transform="rotate(-44 152 84)"/>
+        <ellipse cx="164" cy="48" rx="17" ry="6" transform="rotate(26 164 48)"/>
+        <ellipse cx="178" cy="78" rx="17" ry="6" transform="rotate(28 178 78)"/>
+        <ellipse cx="182" cy="108" rx="14" ry="5.5" transform="rotate(42 182 108)"/>
+      </g>
+      <g stroke="#edf6fc" stroke-linecap="round">
+        <path d="M286,0 L342,64" stroke="#bfd6e8" stroke-width="3.4"/>
+        <path d="M298,14 L274,34 M310,28 L286,50 M322,42 L302,64 M302,12 L334,12 M314,26 L348,28 M326,40 L356,46" stroke="#ffffff" stroke-width="2.5"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.92" transform="translate(26,148)">
+        <path d="M0,-22 L0,22 M-19,-11 L19,11 M-19,11 L19,-11"/>
+        <path d="M-5,-15 L0,-10 L5,-15 M-5,15 L0,10 L5,15 M-15,-4 L-10,-6 L-12,-11 M15,4 L10,6 L12,11 M-15,4 L-10,6 L-12,11 M15,-4 L10,-6 L12,-11" stroke-width="1.6"/>
+      </g>
+      <g stroke="#f4faff" stroke-width="1.8" stroke-linecap="round" opacity="0.82" transform="translate(262,56) scale(0.84)">
+        <path d="M0,-20 L0,20 M-17,-10 L17,10 M-17,10 L17,-10"/>
+        <path d="M-4,-13 L0,-9 L4,-13 M-4,13 L0,9 L4,13 M-13,-4 L-9,-5 L-11,-9 M13,4 L9,5 L11,9 M-13,4 L-9,5 L-11,9 M13,-4 L9,-5 L11,-9" stroke-width="1.4"/>
+      </g>
+    </svg>
+
+    <svg viewBox="0 0 490 210" style="transform:scaleX(-1)">
+      <path d="M-10,-8 L390,-8 C372,26 336,34 302,18 C280,52 224,56 196,24 C168,72 104,76 74,44 C48,88 12,84 -10,66 Z" fill="url(#frostCloud)" opacity="0.95"/>
+      <g stroke="#e9f4fb" stroke-linecap="round">
+        <path d="M22,0 L98,136" stroke="#b6d0e3" stroke-width="4.5"/>
+        <path d="M36,24 L10,48 M44,38 L14,68 M54,54 L20,88 M64,72 L30,108 M74,90 L44,124 M84,108 L60,136" stroke="#ffffff" stroke-width="3.2"/>
+        <path d="M38,22 L76,20 M48,40 L90,38 M58,58 L104,58 M68,78 L114,80 M78,96 L118,104 M88,114 L114,128" stroke="#dfeef8" stroke-width="3"/>
+      </g>
+      <g fill="url(#frostLeaf)" stroke="#ffffff" stroke-width="1">
+        <path d="M126,0 C134,42 152,82 178,118 C166,86 150,48 142,0 Z"/>
+        <ellipse cx="136" cy="54" rx="18" ry="6.5" transform="rotate(-48 136 54)"/>
+        <ellipse cx="152" cy="84" rx="17" ry="6" transform="rotate(-44 152 84)"/>
+        <ellipse cx="164" cy="48" rx="17" ry="6" transform="rotate(26 164 48)"/>
+        <ellipse cx="178" cy="78" rx="17" ry="6" transform="rotate(28 178 78)"/>
+        <ellipse cx="182" cy="108" rx="14" ry="5.5" transform="rotate(42 182 108)"/>
+      </g>
+      <g stroke="#edf6fc" stroke-linecap="round">
+        <path d="M286,0 L342,64" stroke="#bfd6e8" stroke-width="3.4"/>
+        <path d="M298,14 L274,34 M310,28 L286,50 M322,42 L302,64 M302,12 L334,12 M314,26 L348,28 M326,40 L356,46" stroke="#ffffff" stroke-width="2.5"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.92" transform="translate(26,148)">
+        <path d="M0,-22 L0,22 M-19,-11 L19,11 M-19,11 L19,-11"/>
+        <path d="M-5,-15 L0,-10 L5,-15 M-5,15 L0,10 L5,15 M-15,-4 L-10,-6 L-12,-11 M15,4 L10,6 L12,11 M-15,4 L-10,6 L-12,11 M15,-4 L10,-6 L12,-11" stroke-width="1.6"/>
+      </g>
+      <g stroke="#f4faff" stroke-width="1.8" stroke-linecap="round" opacity="0.82" transform="translate(262,56) scale(0.84)">
+        <path d="M0,-20 L0,20 M-17,-10 L17,10 M-17,10 L17,-10"/>
+        <path d="M-4,-13 L0,-9 L4,-13 M-4,13 L0,9 L4,13 M-13,-4 L-9,-5 L-11,-9 M13,4 L9,5 L11,9 M-13,4 L-9,5 L-11,9 M13,-4 L9,-5 L11,-9" stroke-width="1.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="s1Center">
+    <h1>Merry Christmas</h1>
+    <p class="s1Sub">Giáng sinh năm nay tuyết rơi se lạnh, nhưng chỉ cần nắm tay em là cả<br>mùa đông bỗng hóa ngọt ngào và ấm áp lạ thường.</p>
+
+    <div class="s1InputBox">
+      <div class="s1InputRow">
+        <input id="username" class="s1NameInput" placeholder="Nhập tên người nhận..." maxlength="40" autocomplete="off">
+        <label class="s1PhotoBtn" title="Chọn nhiều ảnh kỷ niệm">
+          <span>📷 Chọn ảnh</span>
+          <input id="photos" type="file" accept="image/*" multiple>
+        </label>
+      </div>
+      <div class="s1Meta">
+        <span id="s1Status">Nhập tên xong, nhấn vào túi quà trên xe ông già Noel bên dưới 🎁</span>
+        <div class="s1PreviewStrip" id="previewStrip"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="villageWrap">
+    <svg id="villageSvg" class="villageSvg" viewBox="0 0 1440 285" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="snowHillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#eef5fb"/>
+          <stop offset="100%" stop-color="#d2e2f0"/>
+        </linearGradient>
+        <linearGradient id="snowHillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="55%" stop-color="#edf4fa"/>
+          <stop offset="100%" stop-color="#d6e4f0"/>
+        </linearGradient>
+        <linearGradient id="cabinRed" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d42b29"/>
+          <stop offset="100%" stop-color="#8b1416"/>
+        </linearGradient>
+        <linearGradient id="woodDoor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d89d60"/>
+          <stop offset="100%" stop-color="#8f5526"/>
+        </linearGradient>
+        <linearGradient id="sleighRed" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#eb2632"/>
+          <stop offset="55%" stop-color="#b40d1b"/>
+          <stop offset="100%" stop-color="#760610"/>
+        </linearGradient>
+        <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#bd7c17"/>
+          <stop offset="32%" stop-color="#ffefaa"/>
+          <stop offset="65%" stop-color="#e39d28"/>
+          <stop offset="100%" stop-color="#a8680e"/>
+        </linearGradient>
+        <linearGradient id="badgeGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff4bf"/>
+          <stop offset="100%" stop-color="#efb238"/>
+        </linearGradient>
+        <radialGradient id="sleighGlowG">
+          <stop offset="0%" stop-color="rgba(255,232,145,0.75)"/>
+          <stop offset="60%" stop-color="rgba(255,190,85,0.22)"/>
+          <stop offset="100%" stop-color="rgba(255,190,85,0)"/>
+        </radialGradient>
+        <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softDrop" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#4e040c" flood-opacity="0.38"/>
+        </filter>
+
+        <g id="snowyPine">
+          <ellipse cx="0" cy="64" rx="28" ry="6" fill="rgba(128,162,192,0.34)"/>
+          <rect x="-5" y="48" width="10" height="16" rx="2" fill="#5e321a"/>
+          <polygon points="0,12 -32,54 32,54" fill="#174d2c"/>
+          <polygon points="0,-6 -26,34 26,34" fill="#1e5e36"/>
+          <polygon points="0,-24 -18,14 18,14" fill="#257042"/>
+          <path d="M0,-24 L-12,0 C-5,4 5,4 12,0 Z" fill="#f7fbff"/>
+          <path d="M-21,22 C-12,17 -4,25 4,19 C11,24 17,19 23,25 L26,34 L-26,34 Z" fill="#eef6fc" opacity="0.9"/>
+          <path d="M-27,44 C-16,38 -5,47 6,40 C15,46 22,41 29,47 L32,54 L-32,54 Z" fill="#e8f3fb" opacity="0.88"/>
+        </g>
+
+        <g id="sideCabin" filter="url(#softDrop)">
+          <g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.86">
+            <path d="M-44,64 L-58,18 M-52,38 L-68,26 M-54,28 L-44,12 M56,64 L74,14 M64,38 L82,26 M67,26 L56,8"/>
+          </g>
+          <rect x="-32" y="-12" width="14" height="24" rx="2" fill="#9c2920"/>
+          <rect x="-35" y="-15" width="20" height="7" rx="3" fill="#ffffff"/>
+          <rect x="-46" y="34" width="92" height="50" rx="4" fill="url(#cabinRed)"/>
+          <polygon points="-58,38 0,-6 58,38" fill="#7d2018"/>
+          <path d="M-60,36 L0,-10 L60,36 C54,44 42,40 32,46 C22,38 10,44 0,36 C-10,44 -22,38 -32,46 C-42,40 -54,44 -60,36 Z" fill="#ffffff"/>
+          <path d="M-12,84 L-12,58 C-12,48 12,48 12,58 L12,84 Z" fill="url(#woodDoor)" stroke="#f6d08e" stroke-width="2"/>
+          <rect x="-38" y="52" width="18" height="18" rx="3" fill="#ffe785" stroke="#fff4d2" stroke-width="2" filter="url(#warmGlow)"/>
+          <path d="M-29,52 L-29,70 M-38,61 L-20,61" stroke="#8a3818" stroke-width="1.4"/>
+          <rect x="20" y="52" width="18" height="18" rx="3" fill="#ffe785" stroke="#fff4d2" stroke-width="2" filter="url(#warmGlow)"/>
+          <path d="M29,52 L29,70 M20,61 L38,61" stroke="#8a3818" stroke-width="1.4"/>
+          <circle cx="0" cy="22" r="7" fill="#ffe98e" stroke="#fff4d2" stroke-width="1.8" filter="url(#warmGlow)"/>
+        </g>
+
+        <g id="redWindmill" filter="url(#softDrop)">
+          <polygon points="-24,10 24,10 34,94 -34,94" fill="url(#cabinRed)" stroke="#6e0e12" stroke-width="1.5"/>
+          <polygon points="-29,12 0,-26 29,12" fill="#821c16"/>
+          <path d="M-30,11 L0,-28 L30,11 C20,18 10,13 0,18 C-10,13 -20,18 -30,11 Z" fill="#ffffff"/>
+          <rect x="-8" y="34" width="16" height="16" rx="3" fill="#ffe785" stroke="#fff1c4" stroke-width="1.8" filter="url(#warmGlow)"/>
+          <path d="M-10,94 L-10,70 C-10,62 10,62 10,70 L10,94 Z" fill="url(#woodDoor)" stroke="#f6d08e" stroke-width="1.6"/>
+          <rect x="-54" y="60" width="24" height="34" rx="2" fill="#9e191d"/>
+          <path d="M-58,62 L-42,46 L-26,62 Z" fill="#ffffff"/>
+          <rect x="-47" y="70" width="10" height="10" rx="2" fill="#ffe785"/>
+          <g class="windmillBlades">
+            <g transform="translate(0,4)">
+              <g stroke="#7a3b1b" stroke-width="2.4" fill="rgba(235,198,150,0.45)">
+                <rect x="-4" y="-56" width="8" height="48" rx="1.5" transform="rotate(45)"/>
+                <rect x="-4" y="8" width="8" height="48" rx="1.5" transform="rotate(45)"/>
+                <rect x="-56" y="-4" width="48" height="8" rx="1.5" transform="rotate(45)"/>
+                <rect x="8" y="-4" width="48" height="8" rx="1.5" transform="rotate(45)"/>
+              </g>
+              <circle cx="0" cy="0" r="6.5" fill="#d99a52" stroke="#6b2f12" stroke-width="2"/>
+            </g>
+          </g>
+        </g>
+      </defs>
+
+      <path d="M-20,218 Q260,188 540,214 T1120,204 T1460,216 L1460,290 L-20,290 Z" fill="url(#snowHillBack)"/>
+
+      <use href="#redWindmill" transform="translate(154,132) scale(0.95)"/>
+      <g transform="translate(1286,132) scale(-0.95, 0.95)">
+        <use href="#redWindmill"/>
+      </g>
+
+      <use href="#sideCabin" transform="translate(342,146) scale(0.96)"/>
+      <use href="#sideCabin" transform="translate(1098,146) scale(0.96)"/>
+
+      <path d="M-20,236 Q320,206 720,232 T1460,224 L1460,290 L-20,290 Z" fill="url(#snowHillFront)"/>
+
+      <!-- NHÀ GỖ TRUNG TÂM + ÔNG GIÀ NOEL LÓ MẶT TRÊN MÁI -->
+      <g transform="translate(720,148)" filter="url(#softDrop)">
+        <rect x="-92" y="54" width="22" height="32" rx="3" fill="#2d7c58" stroke="#f5d58c" stroke-width="1.5"/>
+        <rect x="-83" y="54" width="4" height="32" fill="#ffd97d"/>
+
+        <rect x="34" y="-76" width="20" height="32" rx="2" fill="#9c2c1f"/>
+        <rect x="30" y="-80" width="28" height="9" rx="4" fill="#ffffff"/>
+
+        <g transform="translate(-62,-44)">
+          <rect x="20" y="-12" width="18" height="16" rx="3" transform="rotate(14 29 -4)" fill="#f3b642" stroke="#fff3c4" stroke-width="1.2"/>
+          <rect x="27" y="-12" width="4" height="16" transform="rotate(14 29 -4)" fill="#d61a2b"/>
+          <ellipse cx="0" cy="22" rx="18" ry="15" fill="#d41424"/>
+          <circle cx="0" cy="4" r="16" fill="#ffd8c2"/>
+          <path d="M-16,4 C-16,25 16,25 16,4 C9,11 -9,11 -16,4 Z" fill="#ffffff"/>
+          <circle cx="-5.5" cy="-1" r="2" fill="#2a1614"/>
+          <circle cx="5.5" cy="-1" r="2" fill="#2a1614"/>
+          <circle cx="-10" cy="3" r="3" fill="rgba(255,115,125,0.45)"/>
+          <circle cx="10" cy="3" r="3" fill="rgba(255,115,125,0.45)"/>
+          <circle cx="0" cy="3" r="3.4" fill="#ff7474"/>
+          <path d="M-16,-6 C-12,-28 12,-28 16,-6 Z" fill="#d91626"/>
+          <rect x="-18" y="-9" width="36" height="7" rx="3.5" fill="#ffffff"/>
+          <circle cx="-20" cy="-12" r="5" fill="#ffffff"/>
+        </g>
+
+        <path d="M-74,88 L-74,4 C-74,-22 0,-56 0,-56 C0,-56 74,-22 74,4 L74,88 Z" fill="url(#cabinRed)" stroke="#750c12" stroke-width="2"/>
+        <g stroke="rgba(76,6,10,0.28)" stroke-width="1.4">
+          <line x1="-70" y1="22" x2="70" y2="22"/>
+          <line x1="-72" y1="42" x2="72" y2="42"/>
+          <line x1="-72" y1="62" x2="72" y2="62"/>
+        </g>
+
+        <g fill="#ffe98c" filter="url(#warmGlow)">
+          <circle cx="-54" cy="14" r="2.6"/><circle cx="-40" cy="-6" r="2.6"/><circle cx="-22" cy="-24" r="2.6"/>
+          <circle cx="0" cy="-38" r="2.8"/>
+          <circle cx="22" cy="-24" r="2.6"/><circle cx="40" cy="-6" r="2.6"/><circle cx="54" cy="14" r="2.6"/>
+        </g>
+
+        <path d="M-90,14 C-66,-22 -28,-54 0,-64 C28,-54 66,-22 90,14 C96,24 82,34 74,22 C54,-8 24,-34 0,-42 C-24,-34 -54,-8 -74,22 C-82,34 -96,24 -90,14 Z" fill="#ffffff" stroke="#dce9f5" stroke-width="1.5"/>
+
+        <circle cx="0" cy="-12" r="14.5" fill="#ffe985" stroke="#f7cf7d" stroke-width="3" filter="url(#warmGlow)"/>
+        <path d="M0,-26 L0,2 M-14,-12 L14,-12" stroke="#964218" stroke-width="2"/>
+
+        <path d="M-24,88 L-24,44 C-24,24 24,24 24,44 L24,88 Z" fill="url(#woodDoor)" stroke="#f6cf7e" stroke-width="2.5"/>
+        <path d="M-8,30 L-8,88 M8,30 L8,88" stroke="rgba(96,46,16,0.35)" stroke-width="1.6"/>
+        <circle cx="15" cy="60" r="2.8" fill="#ffe694"/>
+
+        <path d="M-38,24 Q0,12 38,24" fill="none" stroke="#1d6e3a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M-32,27 Q0,17 32,27" fill="none" stroke="#2c8c4e" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="-16" cy="22" r="3.5" fill="#e61f33"/>
+        <circle cx="16" cy="22" r="3.5" fill="#e61f33"/>
+        <path d="M0,20 C-10,12 -14,24 -4,27 L0,23 L4,27 C14,24 10,12 0,20 Z" fill="#e61f33"/>
+        <circle cx="0" cy="21" r="3.5" fill="#ffdf78"/>
+      </g>
+
+      <!-- LỚP ĐỊNH VỊ XE TRƯỢT TUYẾT -->
+      <g transform="translate(806,204)">
+        <g id="giftSackBtn" role="button" tabindex="0" onclick="startJourney()" aria-label="Nhấn vào túi quà trên xe ông già Noel để vào thiệp">
+          <ellipse class="sleighHalo" cx="14" cy="14" rx="74" ry="42" fill="url(#sleighGlowG)" opacity="0.58"/>
+
+          <g transform="translate(6,-14)">
+            <rect x="-12" y="-14" width="22" height="22" rx="3" transform="rotate(-10 -1 -3)" fill="#24a064" stroke="#f5d98e" stroke-width="1.2"/>
+            <rect x="-3" y="-14" width="4" height="22" transform="rotate(-10 -1 -3)" fill="#ffe68c"/>
+            <rect x="6" y="-22" width="26" height="28" rx="4" transform="rotate(8 19 -8)" fill="#e62b3c" stroke="#ffe59e" stroke-width="1.2"/>
+            <rect x="17" y="-22" width="4.5" height="28" transform="rotate(8 19 -8)" fill="#ffe999"/>
+            <rect x="6" y="-11" width="26" height="4.5" transform="rotate(8 19 -8)" fill="#ffe999"/>
+            <rect x="28" y="-13" width="20" height="20" rx="3" transform="rotate(14 38 -3)" fill="#f3a830" stroke="#fff3c4" stroke-width="1.2"/>
+            <rect x="36" y="-13" width="4" height="20" transform="rotate(14 38 -3)" fill="#c91424"/>
+          </g>
+
+          <path d="M-48,4 C-40,2 10,8 26,6 C46,4 62,-12 72,-12 C80,-12 78,4 66,22 C54,38 28,42 -26,42 C-42,42 -52,24 -48,4 Z" fill="url(#sleighRed)" stroke="url(#goldTrim)" stroke-width="3.2"/>
+          <path d="M-36,24 C-16,18 6,28 24,22 C40,16 54,18 60,10" fill="none" stroke="#ffdf8a" stroke-width="2" opacity="0.8"/>
+
+          <path d="M-46,42 L-38,56 M16,42 L18,56 M48,34 L44,54" stroke="url(#goldTrim)" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M-60,48 C-66,58 -52,66 -38,60 L48,60 C68,60 80,44 74,30 C70,22 58,24 60,34" fill="none" stroke="url(#goldTrim)" stroke-width="5.2" stroke-linecap="round"/>
+          <ellipse cx="10" cy="64" rx="64" ry="7" fill="rgba(120,152,182,0.28)"/>
+
+          <g transform="translate(26,-66)">
+            <g class="badgeFloat">
+              <rect x="-66" y="-17" width="132" height="30" rx="15" fill="url(#badgeGold)" stroke="#fff8dc" stroke-width="1.8" filter="url(#softDrop)"/>
+              <polygon points="-6,13 6,13 0,21" fill="#efb238"/>
+              <text id="sackTip" x="0" y="3" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14.5" font-weight="700" fill="#5e0812">🎁 Nhấn túi quà</text>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <use href="#snowyPine" transform="translate(88,200) scale(1.12)"/>
+      <use href="#snowyPine" transform="translate(418,214) scale(0.76)"/>
+      <use href="#snowyPine" transform="translate(572,220) scale(0.62)"/>
+      <use href="#snowyPine" transform="translate(938,218) scale(0.66)"/>
+      <use href="#snowyPine" transform="translate(1018,214) scale(0.76)"/>
+      <use href="#snowyPine" transform="translate(1352,200) scale(1.12)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== CẢNH 2 & 3: BẦU TRỜI SAO + SAO BĂNG + TUYẾT + CÂY THÔNG ==================== -->
+<section id="nightStage">
+  <canvas id="nightCanvas"></canvas>
+
+  <div id="introGreeting">
+    <div class="introTop" id="introTopText">Merry Christmas</div>
+    <div class="introName" id="introNameOut">Quỳnh Anh</div>
+  </div>
+
+  <div id="treeViewport">
+    <div id="photoOrbit"></div>
+    <canvas id="treeCanvas"></canvas>
+  </div>
+
+  <div id="treeGlowMessage" aria-live="polite">
+    <span class="glowSparkle sp1">✦</span>
+    <span class="glowSparkle sp2">✧</span>
+    <span class="glowSparkle sp3">✧</span>
+    <span class="glowSparkle sp4">✦</span>
+
+    <svg id="handwriteSvg" class="handwriteSvg" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <filter id="pinkTextGlow" x="-25%" y="-35%" width="150%" height="170%">
+          <feGaussianBlur stdDeviation="4.5" result="blur1"/>
+          <feGaussianBlur stdDeviation="11" result="blur2"/>
+          <feMerge>
+            <feMergeNode in="blur2"/>
+            <feMergeNode in="blur1"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <linearGradient id="maskGrad1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="86%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+        <mask id="revealMask1">
+          <rect x="-40" y="0" width="640" height="125" fill="url(#maskGrad1)"/>
+        </mask>
+
+        <linearGradient id="edgeGrad1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
+          <stop offset="0%" stop-color="#000000"/>
+          <stop offset="45%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+        <mask id="edgeMask1">
+          <rect x="-40" y="0" width="640" height="125" fill="url(#edgeGrad1)"/>
+        </mask>
+
+        <linearGradient id="maskGrad2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="86%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+        <mask id="revealMask2">
+          <rect x="-40" y="122" width="640" height="105" fill="url(#maskGrad2)"/>
+        </mask>
+
+        <linearGradient id="edgeGrad2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="0">
+          <stop offset="0%" stop-color="#000000"/>
+          <stop offset="45%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+        <mask id="edgeMask2">
+          <rect x="-40" y="122" width="640" height="105" fill="url(#edgeGrad2)"/>
+        </mask>
+
+        <linearGradient id="divLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(255,220,242,0)"/>
+          <stop offset="50%" stop-color="rgba(255,235,248,0.92)"/>
+          <stop offset="100%" stop-color="rgba(255,220,242,0)"/>
+        </linearGradient>
+
+        <radialGradient id="nibGlow">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="35%" stop-color="#ffd2ec" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#ff7ac8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <g filter="url(#pinkTextGlow)">
+        <text id="hwLine1Fill" x="280" y="88" text-anchor="middle"
+              font-family="'Great Vibes', 'Dancing Script', cursive"
+              font-size="84" fill="#fff9fd" stroke="rgba(255, 182, 228, 0.55)" stroke-width="0.9"
+              mask="url(#revealMask1)">Merry Christmas</text>
+        <text id="hwLine1Edge" x="280" y="88" text-anchor="middle"
+              font-family="'Great Vibes', 'Dancing Script', cursive"
+              font-size="84" fill="none" stroke="#ffffff" stroke-width="2.1"
+              mask="url(#edgeMask1)">Merry Christmas</text>
+      </g>
+
+      <rect id="hwDivider" x="280" y="116" width="0" height="1.6" rx="1" fill="url(#divLineGrad)" opacity="0"/>
+
+      <g filter="url(#pinkTextGlow)">
+        <text id="hwLine2Fill" x="280" y="168" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="40" font-weight="500" letter-spacing="2.2"
+              fill="#fff1f9" stroke="rgba(255, 178, 226, 0.45)" stroke-width="0.6"
+              mask="url(#revealMask2)">To Quỳnh Anh</text>
+        <text id="hwLine2Edge" x="280" y="168" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="40" font-weight="500" letter-spacing="2.2"
+              fill="none" stroke="#ffffff" stroke-width="1.6"
+              mask="url(#edgeMask2)">To Quỳnh Anh</text>
+      </g>
+
+      <g id="penNib" opacity="0">
+        <circle cx="0" cy="0" r="17" fill="url(#nibGlow)"/>
+        <path d="M0,-9 L2,-2 L9,0 L2,2 L0,9 L-2,2 L-9,0 L-2,-2 Z" fill="#ffffff"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="treeHud">
+    <div id="treeHint">✨ Mở phong thư pha lê ánh sáng...</div>
+    <div id="treeControls">
+      <button type="button" class="glassBtn" onclick="openLetterCard()">💌 Mở thư chúc mừng</button>
+      <button type="button" class="glassBtn subtle" onclick="replayTree()">🎄 Xem lại cây thông</button>
+      <button type="button" class="glassBtn subtle" onclick="backToVillage()">🛷 Đổi tên / Ảnh</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CẢNH 4: THIỆP THƯ GIÁNG SINH ĐỎ + GÕ TỪNG CHỮ ==================== -->
+<section id="scene4">
+  <canvas id="cardSnow"></canvas>
+
+  <div class="letterPoster">
+    <svg class="posterGarland" viewBox="0 0 440 74" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 Q110,54 220,18 T440,12" fill="none" stroke="#185932" stroke-width="11" stroke-linecap="round"/>
+      <path d="M0,12 Q110,54 220,18 T440,12" fill="none" stroke="#ffd87a" stroke-width="2" stroke-dasharray="5 9"/>
+      <circle cx="65" cy="29" r="4.5" fill="#fff2b2"/>
+      <circle cx="145" cy="34" r="5" fill="#ffd166"/>
+      <circle cx="220" cy="18" r="4.5" fill="#fff2b2"/>
+      <circle cx="295" cy="31" r="5" fill="#ffd166"/>
+      <circle cx="375" cy="27" r="4.5" fill="#fff2b2"/>
+    </svg>
+
+    <div class="posterHeader">
+      <span class="merry">MERRY</span>
+      <span class="christmas">Christmas</span>
+    </div>
+
+    <div class="letterStage">
+      <svg class="letterBackdropPine" viewBox="0 0 420 300" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#196b38" opacity="0.9">
+          <polygon points="48,18 6,86 72,82"/>
+          <polygon points="44,82 2,162 76,154"/>
+          <polygon points="372,18 414,86 348,82"/>
+          <polygon points="376,82 418,162 344,154"/>
+        </g>
+        <circle cx="32" cy="76" r="8" fill="#ffd166"/>
+        <circle cx="24" cy="146" r="7" fill="#ff4d6d"/>
+        <circle cx="388" cy="76" r="8" fill="#ffd166"/>
+        <circle cx="394" cy="146" r="7" fill="#ff4d6d"/>
+      </svg>
+
+      <div class="parchment">
+        <div class="parchmentHead" id="letterToLine">Gửi Quỳnh Anh thân yêu,</div>
+        <div class="parchmentText"><span id="typedWish"></span><span class="typeCursor" id="typeCursor"></span></div>
+      </div>
+
+      <div class="letterMascots" aria-hidden="true">
+        <svg class="mascotSnowman" width="96" viewBox="0 0 110 142">
+          <circle cx="54" cy="104" r="28" fill="#ffffff"/>
+          <circle cx="54" cy="66" r="21" fill="#ffffff"/>
+          <circle cx="54" cy="40" r="15" fill="#ffffff"/>
+          <path d="M39,32 C44,14 64,14 69,32 Z" fill="#d91a32"/>
+          <rect x="37" y="29" width="34" height="6" rx="3" fill="#fff3f5"/>
+          <circle cx="54" cy="16" r="5" fill="#fff"/>
+          <circle cx="49" cy="38" r="2" fill="#222"/>
+          <circle cx="59" cy="38" r="2" fill="#222"/>
+          <polygon points="54,41 67,44 54,46" fill="#ff7b24"/>
+          <rect x="41" y="50" width="26" height="7" rx="3.5" fill="#e01e37"/>
+          <rect x="57" y="54" width="7" height="18" rx="3" fill="#e01e37"/>
+          <circle cx="54" cy="70" r="2.4" fill="#333"/>
+          <circle cx="54" cy="81" r="2.4" fill="#333"/>
+        </svg>
+
+        <svg class="mascotSanta" width="114" viewBox="0 0 130 150">
+          <rect x="10" y="106" width="28" height="28" rx="4" fill="#2bb673"/>
+          <rect x="21" y="106" width="6" height="28" fill="#ffe58a"/>
+          <rect x="10" y="117" width="28" height="6" fill="#ffe58a"/>
+          <ellipse cx="76" cy="96" rx="30" ry="34" fill="#d9162e"/>
+          <rect x="48" y="96" width="56" height="9" fill="#2b1918"/>
+          <rect x="70" y="94" width="12" height="13" rx="2" fill="#ffd86b"/>
+          <rect x="72" y="64" width="8" height="66" fill="#fff"/>
+          <circle cx="76" cy="48" r="18" fill="#ffd9c4"/>
+          <path d="M58,50 C58,72 94,72 94,50 C88,58 64,58 58,50 Z" fill="#ffffff"/>
+          <circle cx="70" cy="44" r="2.2" fill="#222"/>
+          <circle cx="82" cy="44" r="2.2" fill="#222"/>
+          <circle cx="76" cy="49" r="3" fill="#ff8a80"/>
+          <path d="M56,38 C64,12 92,14 98,38 Z" fill="#d9162e"/>
+          <rect x="54" y="34" width="46" height="8" rx="4" fill="#fff"/>
+          <circle cx="101" cy="24" r="6" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="posterActions">
+      <button type="button" class="posterBtn" onclick="backToTree()">🎄 Quay lại cây thông</button>
+      <button type="button" class="posterBtn" onclick="backToVillage()">🛷 Nhập tên mới</button>
+    </div>
+  </div>
+</section>
+
+<script>
+// Nhận diện iOS để tự gọn thanh kéo âm lượng (iOS khóa chỉnh volume bằng JS)
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (isIOS) document.body.classList.add('isIOS');
+
+// ==================== ĐIỀU KHIỂN NHẠC & ÂM LƯỢNG (MẶC ĐỊNH 30%, TỰ PHÁT TỪ GIÂY 48) ====================
+const MUSIC_START_SECONDS = 48;
+const DEFAULT_VOLUME = 30;
+const bgMusic = document.getElementById('bgMusic');
+const musicToggleBtn = document.getElementById('musicToggleBtn');
+const musicLabel = document.getElementById('musicLabel');
+const volIconBtn = document.getElementById('volIconBtn');
+const volumeSlider = document.getElementById('volumeSlider');
+const volPercent = document.getElementById('volPercent');
+
+let hasSeekedInitial = false;
+let userPausedMusic = false;
+let savedVolume = DEFAULT_VOLUME;
+
+function applyVolume(pct) {
+  const val = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  bgMusic.volume = val / 100;
+  bgMusic.muted = val === 0;
+  volumeSlider.value = String(val);
+  volumeSlider.style.background = `linear-gradient(90deg, #ff9fd6 ${val}%, rgba(255, 255, 255, 0.24) ${val}%)`;
+  volPercent.textContent = `${val}%`;
+  volIconBtn.textContent = val === 0 ? '🔇' : val < 45 ? '🔉' : '🔊';
+  if (val > 0) savedVolume = val;
+}
+applyVolume(DEFAULT_VOLUME);
+
+volumeSlider.addEventListener('input', (e) => {
+  const val = Number(e.target.value);
+  applyVolume(val);
+  if (val > 0 && bgMusic.paused && !userPausedMusic) {
+    startAudioFrom48(!hasSeekedInitial);
+  }
+});
+
+function toggleMuteVolume() {
+  if (bgMusic.muted || Number(volumeSlider.value) === 0) {
+    applyVolume(savedVolume > 0 ? savedVolume : DEFAULT_VOLUME);
+  } else {
+    savedVolume = Number(volumeSlider.value) || DEFAULT_VOLUME;
+    applyVolume(0);
+  }
+}
+
+function seekTo48() {
+  try {
+    if (bgMusic.readyState >= 1) {
+      const target = (!Number.isNaN(bgMusic.duration) && bgMusic.duration > MUSIC_START_SECONDS)
+        ? MUSIC_START_SECONDS
+        : 0;
+      bgMusic.currentTime = target;
+      hasSeekedInitial = true;
+    }
+  } catch (e) {}
+}
+
+function startAudioFrom48(forceFrom48 = false) {
+  if (forceFrom48 || !hasSeekedInitial) {
+    if (bgMusic.readyState >= 1) {
+      seekTo48();
+    } else {
+      bgMusic.addEventListener('loadedmetadata', () => {
+        seekTo48();
+        if (!userPausedMusic && bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+        }
+      }, { once: true });
+    }
+  }
+
+  bgMusic.play().then(() => {
+    if (!hasSeekedInitial && bgMusic.readyState >= 1) {
+      seekTo48();
+    }
+    userPausedMusic = false;
+  }).catch(() => {});
+}
+
+bgMusic.addEventListener('ended', () => {
+  seekTo48();
+  bgMusic.play().catch(() => {});
+});
+
+bgMusic.addEventListener('play', () => {
+  if (!hasSeekedInitial && bgMusic.readyState >= 1 && bgMusic.currentTime < MUSIC_START_SECONDS - 1) {
+    seekTo48();
+  }
+  musicToggleBtn.classList.remove('muted');
+  musicLabel.textContent = 'Đang phát';
+});
+
+bgMusic.addEventListener('pause', () => {
+  musicToggleBtn.classList.add('muted');
+  musicLabel.textContent = 'Tạm dừng';
+});
+
+function toggleChristmasMusic() {
+  if (bgMusic.paused) {
+    userPausedMusic = false;
+    if (Number(volumeSlider.value) === 0) applyVolume(savedVolume || DEFAULT_VOLUME);
+    startAudioFrom48(!hasSeekedInitial);
+  } else {
+    userPausedMusic = true;
+    bgMusic.pause();
+  }
+}
+
+window.addEventListener('load', () => {
+  startAudioFrom48(true);
+});
+
+function unlockAudioOnFirstInteraction(e) {
+  if (e.target && e.target.closest && e.target.closest('#musicBar')) return;
+  if (!userPausedMusic && bgMusic.paused) {
+    startAudioFrom48(!hasSeekedInitial);
+  }
+  if (!bgMusic.paused) {
+    window.removeEventListener('pointerdown', unlockAudioOnFirstInteraction);
+    window.removeEventListener('keydown', unlockAudioOnFirstInteraction);
+  }
+}
+window.addEventListener('pointerdown', unlockAudioOnFirstInteraction);
+window.addEventListener('keydown', unlockAudioOnFirstInteraction);
+
+// ==================== PRE-RENDERED GLOW SPRITES (60 FPS, ZERO shadowBlur) ====================
+function makeGlowSprite(stops, size = 48) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const half = size * 0.5;
+  const grad = g.createRadialGradient(half, half, 0, half, half, half);
+  for (const [o, col] of stops) grad.addColorStop(o, col);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
+const mistPinkSprite = makeGlowSprite([
+  [0, 'rgba(255, 225, 242, 0.55)'],
+  [0.35, 'rgba(255, 145, 205, 0.28)'],
+  [0.7, 'rgba(205, 85, 160, 0.08)'],
+  [1, 'rgba(0, 0, 0, 0)']
+], 64);
+
+const mistSoftSprite = makeGlowSprite([
+  [0, 'rgba(255, 240, 248, 0.45)'],
+  [0.4, 'rgba(242, 165, 212, 0.22)'],
+  [0.75, 'rgba(180, 95, 155, 0.05)'],
+  [1, 'rgba(0, 0, 0, 0)']
+], 64);
+
+const sparkSprites = [
+  makeGlowSprite([[0,'rgba(255,255,255,1)'],[0.22,'rgba(255,244,250,0.92)'],[0.55,'rgba(255,190,228,0.28)'],[1,'rgba(0,0,0,0)']], 32),
+  makeGlowSprite([[0,'rgba(255,250,253,1)'],[0.25,'rgba(255,185,225,0.9)'],[0.6,'rgba(240,115,185,0.24)'],[1,'rgba(0,0,0,0)']], 32),
+  makeGlowSprite([[0,'rgba(255,230,245,0.98)'],[0.28,'rgba(245,130,198,0.85)'],[0.62,'rgba(195,70,150,0.22)'],[1,'rgba(0,0,0,0)']], 32),
+  makeGlowSprite([[0,'rgba(255,248,236,0.96)'],[0.24,'rgba(255,212,232,0.86)'],[0.58,'rgba(225,135,195,0.2)'],[1,'rgba(0,0,0,0)']], 32)
+];
+
+const blueDustSprite = makeGlowSprite([
+  [0, 'rgba(255,255,255,1)'],
+  [0.3, 'rgba(195,236,255,0.88)'],
+  [0.68, 'rgba(125,205,255,0.24)'],
+  [1, 'rgba(0,0,0,0)']
+], 32);
+
+const snowGlowSprite = makeGlowSprite([
+  [0, 'rgba(255,255,255,0.95)'],
+  [0.4, 'rgba(235,246,255,0.58)'],
+  [0.78, 'rgba(215,232,255,0.12)'],
+  [1, 'rgba(0,0,0,0)']
+], 24);
+
+const heartHaloSprite = makeGlowSprite([
+  [0, 'rgba(255, 245, 252, 0.92)'],
+  [0.28, 'rgba(255, 140, 205, 0.45)'],
+  [0.65, 'rgba(235, 75, 165, 0.12)'],
+  [1, 'rgba(0, 0, 0, 0)']
+], 128);
+
+const cometHeadSprite = makeGlowSprite([
+  [0, 'rgba(255, 255, 255, 1)'],
+  [0.25, 'rgba(255, 205, 235, 0.88)'],
+  [0.6, 'rgba(255, 115, 190, 0.25)'],
+  [1, 'rgba(0, 0, 0, 0)']
+], 64);
+
+const meteorHeadSprite = makeGlowSprite([
+  [0, 'rgba(255, 255, 255, 1)'],
+  [0.24, 'rgba(235, 245, 255, 0.92)'],
+  [0.55, 'rgba(255, 182, 230, 0.36)'],
+  [1, 'rgba(0, 0, 0, 0)']
+], 48);
+
+// ==================== DOM & TRẠNG THÁI ====================
+const scene1El = document.getElementById('scene1');
+const nightStageEl = document.getElementById('nightStage');
+const scene4El = document.getElementById('scene4');
+const villageSvg = document.getElementById('villageSvg');
+
+const usernameInput = document.getElementById('username');
+const photosInput = document.getElementById('photos');
+const s1StatusEl = document.getElementById('s1Status');
+const previewStripEl = document.getElementById('previewStrip');
+const giftSackBtn = document.getElementById('giftSackBtn');
+const sackTipEl = document.getElementById('sackTip');
+
+const introGreetingEl = document.getElementById('introGreeting');
+const introNameOut = document.getElementById('introNameOut');
+const photoOrbitEl = document.getElementById('photoOrbit');
+const treeGlowMessageEl = document.getElementById('treeGlowMessage');
+const handwriteSvg = document.getElementById('handwriteSvg');
+const hwLine1Fill = document.getElementById('hwLine1Fill');
+const hwLine1Edge = document.getElementById('hwLine1Edge');
+const hwLine2Fill = document.getElementById('hwLine2Fill');
+const hwLine2Edge = document.getElementById('hwLine2Edge');
+const hwDivider = document.getElementById('hwDivider');
+const maskGrad1 = document.getElementById('maskGrad1');
+const edgeGrad1 = document.getElementById('edgeGrad1');
+const maskGrad2 = document.getElementById('maskGrad2');
+const edgeGrad2 = document.getElementById('edgeGrad2');
+const penNib = document.getElementById('penNib');
+
+const treeHintEl = document.getElementById('treeHint');
+const treeControlsEl = document.getElementById('treeControls');
+
+const letterToLineEl = document.getElementById('letterToLine');
+const typedWishEl = document.getElementById('typedWish');
+const typeCursorEl = document.getElementById('typeCursor');
+
+const snowRedCanvas = document.getElementById('snowRed');
+const srCtx = snowRedCanvas.getContext('2d');
+const nightCanvas = document.getElementById('nightCanvas');
+const nCtx = nightCanvas.getContext('2d');
+const treeCanvas = document.getElementById('treeCanvas');
+const tCtx = treeCanvas.getContext('2d');
+const cardSnowCanvas = document.getElementById('cardSnow');
+const csCtx = cardSnowCanvas.getContext('2d');
+
+const TREE_DURATION = 8.6;
+
+let activeScene = 1;
+let W = 0, H = 0, lastBuiltW = 0, lastBuiltH = 0;
+let recipientName = 'Quỳnh Anh';
+let layout = { cx: 0, baseY: 0, treeH: 380, maxBaseR: 180, charmScale: 1, isLandscapeSplit: true };
+
+let redSnow = [], nightStars = [], nightSnow = [], cardSnow = [];
+let textDissolveDust = [], meteors = [], meteorDust = [], penSparkles = [];
+let treeParticles = [], groundDust = [], ribbonPts = [], ribbonSparks = [], photoItems = [];
+let previewUrls = [], orbitUrls = [];
+let treeStartTime = 0, treeElapsed = 0, nextMeteorAt = 0;
+let giftHitArea = { x: 0, y: 0, r: 58 }, isHoveringCharm = false;
+let timers = [], typeTimer = null;
+
+let hwState = {
+  started: false,
+  finished: false,
+  startTime: 0,
+  b1: { x: 40, w: 480, y: 66 },
+  b2: { x: 140, w: 280, y: 155 }
+};
+
+function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+function smooth(x) { x = clamp01(x); return x * x * (3 - 2 * x); }
+function easeOutCubic(x) { x = clamp01(x); return 1 - Math.pow(1 - x, 3); }
+function easeInOutCubic(x) { x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+// Tính bố cục cây thông & chữ viết nét thích ứng hoàn hảo với mọi tỉ lệ màn hình
+function computeResponsiveLayout() {
+  const isLandscapeSplit = (W > 860 && W >= H * 1.02) || (W > 560 && W > H * 1.28);
+  treeGlowMessageEl.classList.toggle('portraitLayout', !isLandscapeSplit);
+
+  if (isLandscapeSplit) {
+    const cx = W * 0.38;
+    const topSpace = Math.max(54, H * 0.11);
+    const bottomSpace = Math.max(82, H * 0.16);
+    const treeH = Math.max(150, Math.min(H - topSpace - bottomSpace, 475));
+    const baseY = H - bottomSpace;
+    const maxBaseR = Math.min(W * 0.22, treeH * 0.54);
+    const charmScale = Math.max(0.72, Math.min(1.0, H / 620));
+    layout = { cx, baseY, treeH, maxBaseR, charmScale, isLandscapeSplit };
+  } else {
+    const msgWidth = Math.min(370, W * 0.88);
+    const msgEstH = msgWidth * (220 / 560); // Tỉ lệ đúng của viewBox SVG chữ
+    const topSpace = 66 + msgEstH + 22;
+    const bottomSpace = Math.max(114, H * 0.16);
+    const availH = Math.max(160, H - topSpace - bottomSpace);
+    const treeH = Math.min(availH * 0.90, 440);
+    const baseY = H - bottomSpace;
+    const cx = W * 0.5;
+    const maxBaseR = Math.min(W * 0.36, treeH * 0.53);
+    const charmScale = Math.max(0.78, Math.min(0.98, W / 420));
+    layout = { cx, baseY, treeH, maxBaseR, charmScale, isLandscapeSplit };
+  }
+
+  // Tự căn khung nhìn làng tuyết Cảnh 1 theo độ rộng thiết bị để xe quà & nhà giữa luôn cân đối
+  if (W >= 1024) {
+    villageSvg.setAttribute('viewBox', '0 0 1440 285');
+  } else if (W >= 620) {
+    villageSvg.setAttribute('viewBox', '220 0 1000 285');
+  } else {
+    villageSvg.setAttribute('viewBox', '530 0 445 285');
+  }
+
+  giftHitArea = {
+    x: layout.cx,
+    y: layout.baseY - 2,
+    r: Math.max(54, 58 * layout.charmScale)
+  };
+}
+
+function clearAllTimers() {
+  timers.forEach(id => clearTimeout(id));
+  timers = [];
+  if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+}
+
+// ==================== HIỆU ỨNG VIẾT NÉT DẦN TỪNG CHỮ (CALLIGRAPHY) ====================
+function prepareHandwriteText(name) {
+  const line2 = `To ${name}`;
+  hwLine2Fill.textContent = line2;
+  hwLine2Edge.textContent = line2;
+
+  const size2 = line2.length > 22 ? 28 : line2.length > 16 ? 33 : 40;
+  hwLine2Fill.setAttribute('font-size', size2);
+  hwLine2Edge.setAttribute('font-size', size2);
+
+  resetHandwriteVisual();
+}
+
+function measureHandwriteBounds() {
+  try {
+    const r1 = hwLine1Fill.getBBox();
+    const r2 = hwLine2Fill.getBBox();
+    if (r1.width > 10) hwState.b1 = { x: r1.x - 10, w: r1.width + 20, y: r1.y + r1.height * 0.58 };
+    if (r2.width > 10) hwState.b2 = { x: r2.x - 10, w: r2.width + 20, y: r2.y + r2.height * 0.56 };
+  } catch (e) {}
+}
+
+function resetHandwriteVisual() {
+  hwState.started = false;
+  hwState.finished = false;
+  treeGlowMessageEl.classList.remove('show', 'done');
+
+  maskGrad1.setAttribute('x1', -60); maskGrad1.setAttribute('x2', -60);
+  edgeGrad1.setAttribute('x1', -60); edgeGrad1.setAttribute('x2', -60);
+  maskGrad2.setAttribute('x1', -60); maskGrad2.setAttribute('x2', -60);
+  edgeGrad2.setAttribute('x1', -60); edgeGrad2.setAttribute('x2', -60);
+
+  hwDivider.setAttribute('x', 280);
+  hwDivider.setAttribute('width', 0);
+  hwDivider.setAttribute('opacity', 0);
+  penNib.setAttribute('opacity', 0);
+}
+
+function startHandwriteAnimation(now) {
+  if (hwState.started) return;
+  hwState.started = true;
+  hwState.finished = false;
+  hwState.startTime = now;
+  treeGlowMessageEl.classList.add('show');
+  measureHandwriteBounds();
+}
+
+function showHandwriteComplete() {
+  measureHandwriteBounds();
+  hwState.started = true;
+  hwState.finished = true;
+  treeGlowMessageEl.classList.add('show', 'done');
+
+  const end1 = hwState.b1.x + hwState.b1.w + 40;
+  const end2 = hwState.b2.x + hwState.b2.w + 40;
+  maskGrad1.setAttribute('x1', hwState.b1.x); maskGrad1.setAttribute('x2', end1);
+  edgeGrad1.setAttribute('x1', end1); edgeGrad1.setAttribute('x2', end1);
+  maskGrad2.setAttribute('x1', hwState.b2.x); maskGrad2.setAttribute('x2', end2);
+  edgeGrad2.setAttribute('x1', end2); edgeGrad2.setAttribute('x2', end2);
+
+  hwDivider.setAttribute('x', 200);
+  hwDivider.setAttribute('width', 160);
+  hwDivider.setAttribute('opacity', 0.9);
+  penNib.setAttribute('opacity', 0);
+}
+
+function emitPenSparkleFromSvg(svgX, svgY) {
+  const rect = handwriteSvg.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const sx = rect.left + (svgX / 560) * rect.width;
+  const sy = rect.top + (svgY / 220) * rect.height;
+  penSparkles.push({
+    x: sx + (Math.random() - 0.5) * 6,
+    y: sy + (Math.random() - 0.5) * 6,
+    vx: (Math.random() - 0.5) * 32 - 8,
+    vy: (Math.random() - 0.5) * 28 - 10,
+    size: 2.8 + Math.random() * 4.5,
+    life: 1,
+    sprite: sparkSprites[Math.random() > 0.4 ? 0 : 1]
+  });
+}
+
+function updateHandwriteAnimation(now) {
+  if (activeScene !== 3 || !hwState.started || hwState.finished) return;
+
+  const dtSec = (now - hwState.startTime) / 1000;
+  const d1 = 2.35;
+  const dDiv = 0.38;
+  const d2 = 1.65;
+
+  if (dtSec <= d1) {
+    const raw = clamp01(dtSec / d1);
+    const prog = clamp01(raw + Math.sin(raw * Math.PI * 6) * 0.014);
+    const curX = hwState.b1.x + hwState.b1.w * prog;
+    const waveY = hwState.b1.y + Math.sin(prog * Math.PI * 16) * 11;
+
+    maskGrad1.setAttribute('x1', curX - 28);
+    maskGrad1.setAttribute('x2', curX + 4);
+    edgeGrad1.setAttribute('x1', curX - 18);
+    edgeGrad1.setAttribute('x2', curX + 18);
+
+    penNib.setAttribute('transform', `translate(${curX.toFixed(1)}, ${waveY.toFixed(1)}) scale(${(0.85 + 0.25 * Math.sin(now * 0.02)).toFixed(2)})`);
+    penNib.setAttribute('opacity', Math.sin(raw * Math.PI) > 0.08 ? '0.96' : '0.45');
+
+    if (Math.random() < 0.72) emitPenSparkleFromSvg(curX, waveY);
+  } else if (dtSec <= d1 + dDiv) {
+    const end1 = hwState.b1.x + hwState.b1.w + 35;
+    maskGrad1.setAttribute('x1', end1); maskGrad1.setAttribute('x2', end1 + 5);
+    edgeGrad1.setAttribute('x1', end1 + 20); edgeGrad1.setAttribute('x2', end1 + 20);
+
+    const dp = easeOutCubic((dtSec - d1) / dDiv);
+    const wDiv = 160 * dp;
+    hwDivider.setAttribute('x', (280 - wDiv * 0.5).toFixed(1));
+    hwDivider.setAttribute('width', wDiv.toFixed(1));
+    hwDivider.setAttribute('opacity', (0.9 * dp).toFixed(2));
+    penNib.setAttribute('opacity', '0');
+  } else if (dtSec <= d1 + dDiv + d2) {
+    hwDivider.setAttribute('x', 200);
+    hwDivider.setAttribute('width', 160);
+    hwDivider.setAttribute('opacity', 0.9);
+
+    const raw2 = clamp01((dtSec - d1 - dDiv) / d2);
+    const prog2 = clamp01(raw2 + Math.sin(raw2 * Math.PI * 5) * 0.012);
+    const curX2 = hwState.b2.x + hwState.b2.w * prog2;
+    const waveY2 = hwState.b2.y + Math.sin(prog2 * Math.PI * 12) * 7;
+
+    maskGrad2.setAttribute('x1', curX2 - 24);
+    maskGrad2.setAttribute('x2', curX2 + 4);
+    edgeGrad2.setAttribute('x1', curX2 - 14);
+    edgeGrad2.setAttribute('x2', curX2 + 14);
+
+    penNib.setAttribute('transform', `translate(${curX2.toFixed(1)}, ${waveY2.toFixed(1)}) scale(${(0.75 + 0.2 * Math.sin(now * 0.02)).toFixed(2)})`);
+    penNib.setAttribute('opacity', Math.sin(raw2 * Math.PI) > 0.08 ? '0.92' : '0.35');
+
+    if (Math.random() < 0.65) emitPenSparkleFromSvg(curX2, waveY2);
+  } else {
+    showHandwriteComplete();
+  }
+}
+
+// ==================== SỰ KIỆN NHẬP LIỆU CẢNH 1 ====================
+usernameInput.addEventListener('input', () => {
+  const ok = usernameInput.value.trim().length > 0;
+  giftSackBtn.classList.toggle('ready', ok);
+  sackTipEl.textContent = ok ? '🎁 Mở túi quà ✨' : '🎁 Nhấn túi quà';
+  s1StatusEl.textContent = ok
+    ? 'Nhấn vào túi quà trên xe ông già Noel bên dưới để vào thiệp ✨'
+    : 'Nhập tên xong, nhấn vào túi quà trên xe ông già Noel bên dưới 🎁';
+});
+usernameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); usernameInput.blur(); startJourney(); }
+});
+giftSackBtn.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startJourney(); }
+});
+
+photosInput.addEventListener('change', () => {
+  previewUrls.forEach(u => URL.revokeObjectURL(u));
+  previewUrls = [];
+  previewStripEl.innerHTML = '';
+  const files = [...photosInput.files].slice(0, 12);
+  if (!files.length) return;
+  files.slice(0, 4).forEach(f => {
+    const u = URL.createObjectURL(f);
+    previewUrls.push(u);
+    const img = document.createElement('img');
+    img.src = u;
+    previewStripEl.appendChild(img);
+  });
+  s1StatusEl.textContent = `Đã chọn ${files.length} ảnh kỷ niệm · Nhấn túi quà để vào thiệp 🎁`;
+});
+
+function resizeAll(forceRebuild = false) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const newW = window.innerWidth;
+  const newH = window.innerHeight;
+  const widthChanged = Math.abs(newW - W) > 2;
+  const majorHeightChanged = Math.abs(newH - H) > 70;
+
+  W = newW;
+  H = newH;
+
+  for (const [cv, cx] of [[snowRedCanvas, srCtx], [nightCanvas, nCtx], [treeCanvas, tCtx], [cardSnowCanvas, csCtx]]) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  computeResponsiveLayout();
+
+  for (const item of photoItems) {
+    item.size = item.el.offsetWidth || 68;
+  }
+
+  // Chỉ tái tạo mảng hạt khi khởi tạo, xoay màn hình hoặc đổi kích thước lớn (tránh giật khi thanh địa chỉ di động ẩn/hiện)
+  if (forceRebuild || !treeParticles.length || widthChanged || majorHeightChanged || Math.abs(W - lastBuiltW) > 4 || Math.abs(H - lastBuiltH) > 70) {
+    lastBuiltW = W;
+    lastBuiltH = H;
+
+    const isCompactDevice = Math.min(W, H) < 520;
+    redSnow = Array.from({ length: isCompactDevice ? 60 : 90 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1 + Math.random() * 2.4, vy: 18 + Math.random() * 30,
+      vx: (Math.random() - 0.5) * 14, p: Math.random() * 6.28, a: 0.35 + Math.random() * 0.58
+    }));
+
+    nightStars = Array.from({ length: isCompactDevice ? 170 : 260 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 0.45 + Math.random() * 1.55, p: Math.random() * 6.28,
+      spd: 0.001 + Math.random() * 0.0022,
+      tint: Math.random() > 0.6 ? '#ffe6f6' : (Math.random() > 0.5 ? '#c6ecff' : '#ffffff')
+    }));
+
+    nightSnow = Array.from({ length: isCompactDevice ? 95 : 145 }, (_, idx) => {
+      const layer = idx % 3;
+      const radius = layer === 0 ? (0.9 + Math.random() * 1.1) : layer === 1 ? (1.8 + Math.random() * 1.5) : (2.8 + Math.random() * 2.2);
+      const vy = layer === 0 ? (14 + Math.random() * 14) : layer === 1 ? (26 + Math.random() * 20) : (40 + Math.random() * 24);
+      const alpha = layer === 0 ? (0.22 + Math.random() * 0.25) : layer === 1 ? (0.42 + Math.random() * 0.3) : (0.55 + Math.random() * 0.35);
+      return {
+        x: Math.random() * W, y: Math.random() * H,
+        r: radius, vy,
+        vx: (Math.random() - 0.5) * (10 + layer * 8),
+        swayAmp: 8 + layer * 9,
+        swaySpd: 0.0007 + Math.random() * 0.0007,
+        p: Math.random() * 6.28,
+        a: alpha,
+        glow: layer >= 1
+      };
+    });
+
+    cardSnow = Array.from({ length: isCompactDevice ? 48 : 70 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1.1 + Math.random() * 2.4, vy: 18 + Math.random() * 28,
+      vx: (Math.random() - 0.5) * 15, p: Math.random() * 6.28, a: 0.32 + Math.random() * 0.55
+    }));
+
+    buildPinkTreeData();
+  }
+}
+
+function buildPinkTreeData() {
+  treeParticles = [];
+  const { cx, baseY, treeH, maxBaseR } = layout;
+  const tiers = 7;
+  const isCompactDevice = Math.min(W, H) < 520;
+  const mistCount = isCompactDevice ? 320 : 460;
+  const sparkCount = isCompactDevice ? 1250 : 1750;
+  const sizeScale = Math.max(0.76, Math.min(1.05, treeH / 420));
+
+  for (let i = 0; i < mistCount; i++) {
+    const u = Math.pow(Math.random(), 0.86);
+    const tierF = u * tiers;
+    const tierIdx = Math.min(tiers - 1, Math.floor(tierF));
+    const inTier = tierF - tierIdx;
+    const tierFlare = 0.62 + 0.52 * Math.pow(1 - inTier, 0.72);
+    const angle = Math.random() * Math.PI * 2;
+    const branchLobes = 5 + Math.floor((1 - u) * 5);
+    const lobe = 0.84 + 0.16 * Math.cos(angle * branchLobes + tierIdx * 1.7);
+    const maxR = (1 - u * 0.96) * maxBaseR * tierFlare * lobe;
+    const r = Math.pow(Math.random(), 0.58) * maxR;
+    const droop = (r / (maxBaseR + 1)) * 20 * sizeScale * (1 - u * 0.55);
+
+    const arm = i % 3;
+    const vDist = 0.14 + Math.pow(Math.random(), 0.7) * 0.86;
+    const vAngle = arm * ((Math.PI * 2) / 3) + vDist * 4.8 + (Math.random() - 0.5) * 0.75;
+
+    treeParticles.push({
+      isMist: true,
+      r3d: r, ang3d: angle, y3d: baseY - u * treeH + droop, u,
+      vDist, vAngle, vYOffset: (Math.random() - 0.5) * 24 * sizeScale,
+      cloudX: cx + (Math.random() - 0.5) * maxBaseR * 0.92,
+      cloudY: baseY - treeH * 0.48 + (Math.random() - 0.5) * treeH * 0.34,
+      size: (11 + Math.random() * 16) * (1 - u * 0.38) * sizeScale,
+      seed: Math.random() * 6.283,
+      delay: u * 0.35 + Math.random() * 0.25,
+      sprite: Math.random() > 0.4 ? mistPinkSprite : mistSoftSprite
+    });
+  }
+
+  for (let i = 0; i < sparkCount; i++) {
+    const u = Math.pow(Math.random(), 0.92);
+    const tierF = u * tiers;
+    const tierIdx = Math.min(tiers - 1, Math.floor(tierF));
+    const inTier = tierF - tierIdx;
+    const tierFlare = 0.58 + 0.56 * Math.pow(1 - inTier, 0.75);
+    const angle = Math.random() * Math.PI * 2;
+    const branchLobes = 5 + Math.floor((1 - u) * 6);
+    const lobe = 0.82 + 0.18 * Math.cos(angle * branchLobes + tierIdx * 1.7);
+    const maxR = (1 - u * 0.97) * maxBaseR * tierFlare * lobe;
+
+    const rNorm = Math.random() < 0.7 ? (0.55 + Math.random() * 0.48) : Math.sqrt(Math.random()) * 0.7;
+    const r = Math.min(1.03, rNorm) * maxR;
+    const droop = (r / (maxBaseR + 1)) * 22 * sizeScale * (1 - u * 0.5);
+
+    const arm = i % 3;
+    const vDist = 0.08 + Math.pow(Math.random(), 0.65) * 0.95;
+    const vAngle = arm * ((Math.PI * 2) / 3) + vDist * 5.2 + (Math.random() - 0.5) * 0.65;
+    const rnd = Math.random();
+    const sIdx = rnd > 0.74 ? 0 : rnd > 0.42 ? 1 : rnd > 0.16 ? 2 : 3;
+
+    treeParticles.push({
+      isMist: false,
+      r3d: r, ang3d: angle, y3d: baseY - u * treeH + droop, u,
+      vDist, vAngle, vYOffset: (Math.random() - 0.5) * 20 * sizeScale,
+      cloudX: cx + (Math.random() - 0.5) * maxBaseR * 0.98,
+      cloudY: baseY - treeH * 0.5 + (Math.random() - 0.5) * treeH * 0.36,
+      size: (1.5 + Math.pow(Math.random(), 2) * 5.0) * sizeScale,
+      seed: Math.random() * 6.283,
+      twinkleSpeed: 2.2 + Math.random() * 4.5,
+      delay: u * 0.38 + Math.random() * 0.22,
+      sprite: sparkSprites[sIdx]
+    });
+  }
+
+  groundDust = Array.from({ length: isCompactDevice ? 95 : 140 }, () => {
+    const a = Math.random() * Math.PI * 2;
+    const rad = maxBaseR * (0.45 + Math.random() * 0.92);
+    return {
+      a, rad,
+      size: (1.4 + Math.random() * 3.0) * sizeScale,
+      seed: Math.random() * 6.283,
+      sprite: sparkSprites[Math.random() > 0.5 ? 1 : 0]
+    };
+  });
+
+  ribbonPts = [];
+  const segs = isCompactDevice ? 220 : 280;
+  const turns = 4.6;
+  for (let i = 0; i < segs; i++) {
+    const u = i / (segs - 1);
+    const rad = (1 - u * 0.92) * (maxBaseR * 1.07) + 4;
+    ribbonPts.push({
+      u,
+      a: u * Math.PI * 2 * turns - 0.6,
+      rad,
+      y: baseY - 6 - u * (treeH * 0.95)
+    });
+  }
+
+  ribbonSparks = Array.from({ length: isCompactDevice ? 70 : 95 }, (_, i) => ({
+    u: i / (isCompactDevice ? 70 : 95),
+    offsetY: (Math.random() - 0.5) * 10,
+    offsetR: (Math.random() - 0.5) * 10,
+    size: (2.3 + Math.random() * 4.0) * sizeScale,
+    seed: Math.random() * 6.283,
+    sprite: sparkSprites[i % 2]
+  }));
+}
+
+function setupOrbitPhotos() {
+  orbitUrls.forEach(u => URL.revokeObjectURL(u));
+  orbitUrls = [];
+  photoOrbitEl.innerHTML = '';
+  photoItems = [];
+
+  const files = [...photosInput.files].slice(0, 12);
+  if (!files.length) return;
+
+  const now = performance.now();
+  const total = Math.max(1, files.length);
+
+  files.forEach((file, i) => {
+    const url = URL.createObjectURL(file);
+    orbitUrls.push(url);
+
+    const img = document.createElement('img');
+    img.className = 'floatingPhoto';
+    img.src = url;
+    photoOrbitEl.appendChild(img);
+
+    const layer = i % 3;
+    const angle = (Math.PI * 2 * i) / total;
+    const dir = i % 2 === 0 ? 1 : -1;
+
+    photoItems.push({
+      el: img,
+      size: img.offsetWidth || 68,
+      angle,
+      speed: dir * (0.00017 + layer * 0.00005),
+      orbitMult: 1.02 + layer * 0.22,
+      yFrac: 0.16 + ((i + 0.5) / total) * 0.68, // Tỉ lệ theo chiều cao cây thông (0 = gốc, 1 = đỉnh)
+      bobPhase: i * 1.4,
+      createdAt: now + 3600 + i * 110
+    });
+  });
+}
+
+function spawnShootingStar() {
+  const fromRight = Math.random() > 0.28;
+  const startX = fromRight ? (W * (0.35 + Math.random() * 0.72)) : (W * (-0.05 + Math.random() * 0.55));
+  const startY = -20 + Math.random() * (H * 0.34);
+  const angle = fromRight
+    ? (Math.PI * (0.72 + Math.random() * 0.13))
+    : (Math.PI * (0.15 + Math.random() * 0.13));
+  const speed = 520 + Math.random() * 420;
+
+  meteors.push({
+    x: startX, y: startY,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    len: Math.min(200, W * 0.24) * (0.65 + Math.random() * 0.55),
+    width: 1.6 + Math.random() * 1.4,
+    life: 0,
+    maxLife: 0.78 + Math.random() * 0.55,
+    pinkTint: Math.random() > 0.45
+  });
+}
+
+function updateAndDrawMeteors(now, dt) {
+  if (activeScene === 3 && now >= nextMeteorAt) {
+    spawnShootingStar();
+    if (Math.random() < 0.25) {
+      setTimeout(() => { if (activeScene === 3) spawnShootingStar(); }, 220 + Math.random() * 260);
+    }
+    nextMeteorAt = now + 1700 + Math.random() * 2400;
+  }
+
+  if (!meteors.length && !meteorDust.length) return;
+
+  nCtx.save();
+  nCtx.globalCompositeOperation = 'lighter';
+
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    m.life += dt;
+    m.x += m.vx * dt;
+    m.y += m.vy * dt;
+
+    if (m.life >= m.maxLife) { meteors.splice(i, 1); continue; }
+
+    const u = m.life / m.maxLife;
+    const alpha = Math.sin(u * Math.PI);
+    const speed = Math.hypot(m.vx, m.vy) || 1;
+    const dx = m.vx / speed;
+    const dy = m.vy / speed;
+    const tailLen = m.len * (0.55 + 0.45 * alpha);
+    const tx = m.x - dx * tailLen;
+    const ty = m.y - dy * tailLen;
+
+    const grad = nCtx.createLinearGradient(m.x, m.y, tx, ty);
+    grad.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * alpha).toFixed(3)})`);
+    grad.addColorStop(0.28, m.pinkTint
+      ? `rgba(255, 195, 235, ${(0.62 * alpha).toFixed(3)})`
+      : `rgba(185, 232, 255, ${(0.62 * alpha).toFixed(3)})`);
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+    nCtx.strokeStyle = grad;
+    nCtx.lineWidth = m.width;
+    nCtx.lineCap = 'round';
+    nCtx.beginPath(); nCtx.moveTo(m.x, m.y); nCtx.lineTo(tx, ty); nCtx.stroke();
+
+    const headR = (10 + m.width * 2.8) * alpha;
+    nCtx.globalAlpha = alpha;
+    nCtx.drawImage(meteorHeadSprite, m.x - headR, m.y - headR, headR * 2, headR * 2);
+
+    if (Math.random() < 0.6) {
+      meteorDust.push({
+        x: m.x - dx * (Math.random() * 24) + (Math.random() - 0.5) * 4,
+        y: m.y - dy * (Math.random() * 24) + (Math.random() - 0.5) * 4,
+        vx: -dx * 25 + (Math.random() - 0.5) * 24,
+        vy: -dy * 25 + (Math.random() - 0.5) * 24,
+        size: 2.2 + Math.random() * 3.5,
+        life: 1,
+        sprite: m.pinkTint ? sparkSprites[1] : blueDustSprite
+      });
+    }
+  }
+
+  for (let i = meteorDust.length - 1; i >= 0; i--) {
+    const p = meteorDust[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt * 1.9;
+    if (p.life <= 0) { meteorDust.splice(i, 1); continue; }
+    const r = p.size * p.life;
+    nCtx.globalAlpha = p.life * 0.85;
+    nCtx.drawImage(p.sprite, p.x - r, p.y - r, r * 2, r * 2);
+  }
+  nCtx.restore();
+}
+
+function spawnTextDissolveStardust() {
+  textDissolveDust = [];
+  const nameRect = introNameOut.getBoundingClientRect();
+  const topRect = document.getElementById('introTopText').getBoundingClientRect();
+  const cx = W * 0.5;
+  const cy = H * 0.52;
+
+  const emitFromRect = (rect, count) => {
+    for (let i = 0; i < count; i++) {
+      const sx = rect.left + Math.random() * rect.width;
+      const sy = rect.top + Math.random() * rect.height;
+      const dx = sx - cx;
+      const dy = sy - cy;
+      textDissolveDust.push({
+        x: sx, y: sy,
+        vx: dx * (0.25 + Math.random() * 0.45) + (Math.random() - 0.5) * 70,
+        vy: dy * (0.2 + Math.random() * 0.35) - (20 + Math.random() * 55),
+        size: 3 + Math.random() * 7.5,
+        life: 1,
+        decay: 0.52 + Math.random() * 0.45,
+        sprite: Math.random() > 0.38 ? blueDustSprite : sparkSprites[1]
+      });
+    }
+  };
+  emitFromRect(topRect, 75);
+  emitFromRect(nameRect, 165);
+}
+
+// ==================== ĐIỀU PHỐI LUỒNG 4 CẢNH ====================
+function startJourney() {
+  const name = usernameInput.value.trim();
+  if (!name) {
+    s1StatusEl.textContent = '🎅 Hãy nhập tên trước khi nhấn vào túi quà nhé!';
+    usernameInput.classList.remove('shake');
+    void usernameInput.offsetWidth;
+    usernameInput.classList.add('shake');
+    usernameInput.focus();
+    return;
+  }
+
+  usernameInput.blur(); // Hạ bàn phím ảo trên điện thoại trước khi chuyển cảnh
+
+  if (!userPausedMusic) {
+    startAudioFrom48(!hasSeekedInitial);
+  }
+
+  recipientName = name;
+  introNameOut.textContent = recipientName;
+  letterToLineEl.textContent = `Gửi ${recipientName} thân yêu,`;
+  prepareHandwriteText(recipientName);
+
+  clearAllTimers();
+  setupOrbitPhotos();
+
+  activeScene = 2;
+  scene1El.classList.add('hidden');
+  scene4El.classList.remove('active');
+  nightStageEl.classList.add('active');
+  treeHintEl.classList.remove('show');
+  treeControlsEl.classList.remove('show');
+  introGreetingEl.classList.remove('show', 'dissolve');
+  textDissolveDust = [];
+  meteors = [];
+  meteorDust = [];
+  penSparkles = [];
+
+  // Đợi bàn phím di động hạ xuống rồi tính lại chuẩn kích thước màn hình
+  timers.push(setTimeout(() => {
+    resizeAll(true);
+    introGreetingEl.classList.add('show');
+  }, 240));
+
+  timers.push(setTimeout(() => {
+    spawnTextDissolveStardust();
+    introGreetingEl.classList.add('dissolve');
+  }, 2450));
+
+  timers.push(setTimeout(() => {
+    beginPinkTreeScene();
+  }, 3050));
+}
+
+function beginPinkTreeScene() {
+  activeScene = 3;
+  treeStartTime = performance.now();
+  nextMeteorAt = treeStartTime + 900;
+  treeElapsed = 0;
+  resetHandwriteVisual();
+  treeHintEl.textContent = '✨ Mở phong thư pha lê ánh sáng...';
+  treeHintEl.classList.add('show');
+  treeControlsEl.classList.remove('show');
+}
+
+function replayTree() {
+  clearAllTimers();
+  introGreetingEl.classList.remove('show', 'dissolve');
+  beginPinkTreeScene();
+}
+
+function openLetterCard() {
+  clearAllTimers();
+  activeScene = 4;
+  scene4El.scrollTop = 0;
+  scene4El.classList.add('active');
+  startTypewriterWish();
+}
+
+function backToTree() {
+  clearAllTimers();
+  scene4El.classList.remove('active');
+  activeScene = 3;
+  treeControlsEl.classList.add('show');
+  showHandwriteComplete();
+}
+
+function backToVillage() {
+  clearAllTimers();
+  activeScene = 1;
+  scene4El.classList.remove('active');
+  nightStageEl.classList.remove('active');
+  introGreetingEl.classList.remove('show', 'dissolve');
+  resetHandwriteVisual();
+  treeHintEl.classList.remove('show');
+  treeControlsEl.classList.remove('show');
+  scene1El.scrollTop = 0;
+  scene1El.classList.remove('hidden');
+}
+
+function startTypewriterWish() {
+  const fullText =
+    `Giáng Sinh lại về trong không khí se lạnh và ánh đèn lung linh.\n\n` +
+    `Chúc ${recipientName} một mùa Noel thật an lành, ấm áp, luôn giữ nụ cười rạng rỡ và tràn đầy niềm vui bên những người thân yêu.\n\n` +
+    `Mong mọi điều ước dịu dàng nhất của bạn sẽ sớm trở thành hiện thực! ✨🎄`;
+
+  typedWishEl.textContent = '';
+  typeCursorEl.style.display = 'inline-block';
+  let idx = 0;
+
+  function step() {
+    if (activeScene !== 4) return;
+    if (idx < fullText.length) {
+      typedWishEl.textContent += fullText.charAt(idx);
+      idx++;
+      const ch = fullText.charAt(idx - 1);
+      const delay = ch === '\n' ? 220 : (ch === '.' || ch === ',') ? 110 : 34;
+      typeTimer = setTimeout(step, delay);
+    } else {
+      typeCursorEl.style.display = 'none';
+    }
+  }
+  typeTimer = setTimeout(step, 360);
+}
+
+function isOverCharmIcon(clientX, clientY) {
+  if (activeScene !== 3 || treeElapsed < 5.0) return false;
+  const dx = clientX - giftHitArea.x;
+  const dy = clientY - giftHitArea.y;
+  return (dx * dx + dy * dy) <= (giftHitArea.r * giftHitArea.r);
+}
+treeCanvas.addEventListener('pointermove', (e) => {
+  isHoveringCharm = isOverCharmIcon(e.clientX, e.clientY);
+  treeCanvas.style.cursor = isHoveringCharm ? 'pointer' : 'default';
+});
+treeCanvas.addEventListener('click', (e) => {
+  if (isOverCharmIcon(e.clientX, e.clientY)) {
+    openLetterCard();
+  }
+});
+
+// ==================== ICON PHONG THƯ PHA LÊ HỒNG TRÁI TIM ====================
+function drawCrystalEnvelopeIcon(cx, y, scale, alpha, now, showLabel = false, hovered = false) {
+  if (alpha <= 0.01 || scale <= 0.01) return;
+
+  const hoverBoost = hovered ? 1.12 : 1.0;
+  const bob = Math.sin(now * 0.0032) * 3.5;
+  const pulse = 0.5 + 0.5 * Math.sin(now * 0.0048);
+
+  tCtx.save();
+  tCtx.translate(cx, y + bob);
+  tCtx.scale(scale * hoverBoost, scale * hoverBoost);
+  tCtx.globalAlpha = alpha;
+
+  tCtx.save();
+  tCtx.globalCompositeOperation = 'lighter';
+  const hr = 52 + pulse * 12 + (hovered ? 12 : 0);
+  tCtx.drawImage(heartHaloSprite, -hr, -hr, hr * 2, hr * 2);
+
+  tCtx.strokeStyle = `rgba(255, 206, 236, ${(0.24 + pulse * 0.24).toFixed(3)})`;
+  tCtx.lineWidth = 1.2;
+  tCtx.beginPath();
+  tCtx.ellipse(0, 2, 37, 25, Math.sin(now * 0.001) * 0.08, 0, Math.PI * 2);
+  tCtx.stroke();
+  tCtx.restore();
+
+  const ew = 52, eh = 34;
+  const bodyGrad = tCtx.createLinearGradient(-ew * 0.5, -eh * 0.5, ew * 0.5, eh * 0.5);
+  bodyGrad.addColorStop(0, 'rgba(255, 248, 253, 0.94)');
+  bodyGrad.addColorStop(0.48, 'rgba(255, 208, 236, 0.88)');
+  bodyGrad.addColorStop(1, 'rgba(232, 132, 196, 0.85)');
+
+  tCtx.fillStyle = bodyGrad;
+  tCtx.strokeStyle = 'rgba(255, 246, 252, 0.92)';
+  tCtx.lineWidth = 1.5;
+  tCtx.beginPath();
+  tCtx.roundRect(-ew * 0.5, -eh * 0.5, ew, eh, 8);
+  tCtx.fill();
+  tCtx.stroke();
+
+  tCtx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+  tCtx.lineWidth = 1.1;
+  tCtx.beginPath();
+  tCtx.moveTo(-ew * 0.47, eh * 0.44);
+  tCtx.lineTo(-6, 1);
+  tCtx.moveTo(ew * 0.47, eh * 0.44);
+  tCtx.lineTo(6, 1);
+  tCtx.stroke();
+
+  const flapGrad = tCtx.createLinearGradient(0, -eh * 0.5, 0, 5);
+  flapGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+  flapGrad.addColorStop(1, 'rgba(255, 188, 228, 0.84)');
+  tCtx.fillStyle = flapGrad;
+  tCtx.beginPath();
+  tCtx.moveTo(-ew * 0.46, -eh * 0.46);
+  tCtx.lineTo(0, 4);
+  tCtx.lineTo(ew * 0.46, -eh * 0.46);
+  tCtx.closePath();
+  tCtx.fill();
+  tCtx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+  tCtx.lineWidth = 1.1;
+  tCtx.stroke();
+
+  tCtx.save();
+  tCtx.translate(0, 2.5);
+  const hs = 0.48 + pulse * 0.06;
+  tCtx.scale(hs, hs);
+  const sealGrad = tCtx.createRadialGradient(-3, -4, 1, 0, 2, 16);
+  sealGrad.addColorStop(0, '#fff4fa');
+  sealGrad.addColorStop(0.35, '#ff7ec4');
+  sealGrad.addColorStop(1, '#d62884');
+  tCtx.fillStyle = sealGrad;
+  tCtx.beginPath();
+  tCtx.moveTo(0, 12);
+  tCtx.bezierCurveTo(-16, 2, -17, -12, -7, -12);
+  tCtx.bezierCurveTo(-2, -12, 0, -7, 0, -5);
+  tCtx.bezierCurveTo(0, -7, 2, -12, 7, -12);
+  tCtx.bezierCurveTo(17, -12, 16, 2, 0, 12);
+  tCtx.closePath();
+  tCtx.fill();
+  tCtx.strokeStyle = 'rgba(255, 250, 253, 0.9)';
+  tCtx.lineWidth = 1.6;
+  tCtx.stroke();
+  tCtx.restore();
+
+  tCtx.save();
+  tCtx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 3; i++) {
+    const a = now * 0.0018 + i * ((Math.PI * 2) / 3);
+    const sx = Math.cos(a) * 34;
+    const sy = Math.sin(a) * 20;
+    const sr = 4.2 + Math.sin(now * 0.006 + i) * 1.4;
+    tCtx.drawImage(sparkSprites[i % 2], sx - sr, sy - sr, sr * 2, sr * 2);
+  }
+  tCtx.restore();
+
+  if (showLabel) {
+    tCtx.font = 'italic 600 13.5px "Cormorant Garamond", Georgia, serif';
+    tCtx.textAlign = 'center';
+    tCtx.fillStyle = hovered ? '#ffffff' : 'rgba(255, 232, 246, 0.9)';
+    tCtx.fillText('✦ Mở thư ✦', 0, 33);
+  }
+
+  tCtx.restore();
+}
+
+function drawHeartTopper(cx, cy, progress, now) {
+  if (progress <= 0.005) return;
+  const p = easeOutCubic(progress);
+  const pulse = 1 + Math.sin(now * 0.0045) * 0.045;
+  const scale = Math.max(0.65, Math.min(1.45, layout.treeH * 0.0029)) * pulse;
+
+  tCtx.save();
+  tCtx.globalCompositeOperation = 'lighter';
+
+  const haloR = (36 * (layout.treeH / 420) + Math.sin(now * 0.0045) * 4.5) * p;
+  tCtx.globalAlpha = 0.85 * p;
+  tCtx.drawImage(heartHaloSprite, cx - haloR, cy - haloR, haloR * 2, haloR * 2);
+
+  const steps = 42;
+  const buildHalf = (dir) => {
+    tCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const f = (i / steps) * p;
+      const t = Math.PI + dir * Math.PI * f;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      const px = cx + hx * scale;
+      const py = cy + hy * scale;
+      if (i === 0) tCtx.moveTo(px, py);
+      else tCtx.lineTo(px, py);
+    }
+  };
+
+  tCtx.lineCap = 'round';
+  tCtx.lineJoin = 'round';
+  const strokes = [
+    { color: `rgba(255, 110, 185, ${0.32 * p})`, width: 9.0 },
+    { color: `rgba(255, 175, 222, ${0.65 * p})`, width: 4.4 },
+    { color: `rgba(255, 250, 253, ${0.98 * p})`, width: 1.9 }
+  ];
+
+  for (const st of strokes) {
+    tCtx.strokeStyle = st.color;
+    tCtx.lineWidth = st.width;
+    buildHalf(-1); tCtx.stroke();
+    buildHalf(1); tCtx.stroke();
+  }
+
+  if (progress < 0.98) {
+    const tipFade = Math.sin(progress * Math.PI);
+    for (const dir of [-1, 1]) {
+      const t = Math.PI + dir * Math.PI * p;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      const px = cx + hx * scale;
+      const py = cy + hy * scale;
+      const r = 12 * tipFade;
+      tCtx.globalAlpha = tipFade;
+      tCtx.drawImage(cometHeadSprite, px - r, py - r, r * 2, r * 2);
+    }
+  }
+  tCtx.restore();
+}
+
+function updateOrbitPhotos(now) {
+  if (activeScene !== 3 || !photoItems.length) return;
+  const { cx, baseY, treeH, maxBaseR } = layout;
+  const maxSafeRx = Math.min(cx - 38, W - cx - 38);
+
+  for (let i = 0; i < photoItems.length; i++) {
+    const item = photoItems[i];
+    const a = item.angle + now * item.speed;
+    const cosA = Math.cos(a);
+    const sinA = Math.sin(a);
+
+    const depth = 0.5 + 0.5 * sinA;
+    const scale = 0.66 + depth * 0.36;
+    const fade = clamp01((now - item.createdAt) / 900);
+    const opacity = (0.28 + depth * 0.56) * fade;
+
+    const rx = Math.min(maxBaseR * item.orbitMult, Math.max(70, maxSafeRx));
+    const ry = treeH * 0.08;
+    const x = cx + cosA * rx - item.size * 0.5;
+    const y = (baseY - item.yFrac * treeH) + sinA * ry + Math.sin(now * 0.0012 + item.bobPhase) * 5 - item.size * 0.5;
+
+    item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    item.el.style.opacity = opacity.toFixed(3);
+    item.el.style.zIndex = String(Math.round(depth * 100));
+  }
+}
+
+function renderPinkTree(now) {
+  tCtx.clearRect(0, 0, W, H);
+  if (activeScene !== 3) return;
+
+  treeElapsed = Math.min(TREE_DURATION, (now - treeStartTime) / 1000);
+  const t = treeElapsed;
+
+  if (t < 0.85) treeHintEl.textContent = '✨ Mở phong thư pha lê ánh sáng...';
+  else if (t < 3.0) treeHintEl.textContent = '🌌 Đĩa bụi sao hồng đang cuộn xoáy...';
+  else if (t < 4.2) treeHintEl.textContent = '☁️ Bụi sao đang hội tụ thành cột ánh sáng...';
+  else if (t < 6.0) treeHintEl.textContent = '🎄 Kết tinh tán thông pha lê hồng...';
+  else if (t < 7.8) treeHintEl.textContent = '🎀 Dải lụa ánh sáng đang cuộn từ chân lên đỉnh...';
+  else {
+    treeHintEl.textContent = '💌 Nhấn vào phong thư pha lê dưới gốc cây để mở lời chúc Giáng Sinh';
+    startHandwriteAnimation(now);
+    treeControlsEl.classList.add('show');
+  }
+
+  const { cx, baseY, treeH, maxBaseR, charmScale } = layout;
+
+  const giftOut = smooth(t / 0.85);
+  const vortexIn = easeOutCubic((t - 0.55) / 1.4);
+  const toCloud = easeInOutCubic((t - 2.75) / 1.35);
+  const toTreeBase = (t - 3.85) / 2.05;
+  const treeFormed = smooth((t - 4.1) / 1.7);
+  const ribbonProg = clamp01((t - 5.8) / 1.95);
+  const heartProg = clamp01((t - 7.65) / 0.95);
+
+  if (t < 1.1) {
+    const startY = baseY - treeH * 0.46;
+    drawCrystalEnvelopeIcon(cx, startY, charmScale * 1.16 * (1 - giftOut * 0.55), 1 - giftOut, now, false, false);
+    if (t > 0.35) {
+      const streakP = smooth((t - 0.35) / 0.65);
+      const fade = 1 - smooth((t - 0.75) / 0.35);
+      tCtx.save();
+      tCtx.globalCompositeOperation = 'lighter';
+      tCtx.globalAlpha = fade;
+      const sw = 12 + streakP * (maxBaseR * 0.62);
+      const grad = tCtx.createLinearGradient(cx - sw, startY, cx + sw, startY);
+      grad.addColorStop(0, 'rgba(255,140,205,0)');
+      grad.addColorStop(0.5, 'rgba(255,245,252,0.98)');
+      grad.addColorStop(1, 'rgba(255,140,205,0)');
+      tCtx.strokeStyle = grad;
+      tCtx.lineWidth = 4 * fade + 1;
+      tCtx.beginPath(); tCtx.moveTo(cx - sw, startY); tCtx.lineTo(cx + sw, startY); tCtx.stroke();
+      const headR = 26 * fade;
+      tCtx.drawImage(cometHeadSprite, cx + sw * 0.45 - headR, startY - headR, headR * 2, headR * 2);
+      tCtx.restore();
+    }
+  }
+
+  if (treeFormed > 0.01) {
+    tCtx.save();
+    tCtx.globalCompositeOperation = 'lighter';
+    tCtx.translate(cx, baseY + 8);
+    tCtx.scale(1, 0.21);
+    for (let k = 0; k < 3; k++) {
+      const r = maxBaseR * (0.98 + k * 0.16);
+      tCtx.beginPath();
+      tCtx.arc(0, 0, r, 0, Math.PI * 2);
+      tCtx.strokeStyle = `rgba(255, 165, 218, ${treeFormed * (0.24 - k * 0.06)})`;
+      tCtx.lineWidth = 2.2 - k * 0.4;
+      tCtx.stroke();
+    }
+    tCtx.restore();
+
+    tCtx.save();
+    tCtx.globalCompositeOperation = 'lighter';
+    const rotGround = now * 0.00018;
+    for (let i = 0; i < groundDust.length; i++) {
+      const g = groundDust[i];
+      const ang = g.a + rotGround;
+      const gx = cx + Math.cos(ang) * g.rad;
+      const gy = baseY + 6 + Math.sin(ang) * g.rad * 0.21;
+      const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.003 + g.seed));
+      tCtx.globalAlpha = treeFormed * 0.65 * tw;
+      tCtx.drawImage(g.sprite, gx - g.size, gy - g.size, g.size * 2, g.size * 2);
+    }
+    tCtx.restore();
+  }
+
+  if (t > 0.5) {
+    tCtx.save();
+    tCtx.globalCompositeOperation = 'lighter';
+
+    const vortexSpin = t * 2.15;
+    const treeSpin = now * 0.00028;
+    const vortexRx = maxBaseR * 1.42 * vortexIn;
+    const vortexRy = maxBaseR * 0.34 * vortexIn;
+    const vortexCy = baseY - treeH * 0.44;
+
+    if (toCloud > 0.05 && treeFormed < 0.98) {
+      const cloudGlow = Math.sin(clamp01(toCloud) * Math.PI) * (1 - treeFormed * 0.85);
+      if (cloudGlow > 0.01) {
+        const cr = maxBaseR * 1.15;
+        tCtx.globalAlpha = cloudGlow * 0.62;
+        tCtx.drawImage(heartHaloSprite, cx - cr, vortexCy - cr * 0.72, cr * 2, cr * 1.44);
+      }
+    }
+
+    for (let i = 0; i < treeParticles.length; i++) {
+      const p = treeParticles[i];
+      const va = p.vAngle + vortexSpin * (1.25 - p.vDist * 0.45);
+      const vx = cx + Math.cos(va) * (p.vDist * vortexRx);
+      const vy = vortexCy + Math.sin(va) * (p.vDist * vortexRy) + p.vYOffset * vortexIn;
+
+      let x = vx + (p.cloudX - vx) * toCloud;
+      let y = vy + (p.cloudY - vy) * toCloud;
+      let depthScale = 0.85 + 0.3 * (0.5 + 0.5 * Math.sin(va));
+
+      const localTree = easeOutCubic((toTreeBase - p.delay) / 0.72);
+      if (localTree > 0) {
+        const ta = p.ang3d + treeSpin;
+        const cosA = Math.cos(ta);
+        const sinA = Math.sin(ta);
+        const tx = cx + cosA * p.r3d;
+        const ty = p.y3d + sinA * p.r3d * 0.16;
+
+        x = x + (tx - x) * localTree;
+        y = y + (ty - y) * localTree;
+        const treeDepth = 0.76 + 0.36 * (0.5 + 0.5 * sinA);
+        depthScale = depthScale + (treeDepth - depthScale) * localTree;
+      }
+
+      const appear = clamp01((t - 0.55) / 0.65);
+      if (p.isMist) {
+        const breath = 0.75 + 0.25 * Math.sin(now * 0.002 + p.seed);
+        const r = p.size * depthScale * (0.5 + 0.5 * vortexIn);
+        tCtx.globalAlpha = appear * 0.36 * breath;
+        tCtx.drawImage(p.sprite, x - r, y - r, r * 2, r * 2);
+      } else {
+        const tw = 0.38 + 0.62 * (0.5 + 0.5 * Math.sin(now * 0.001 * p.twinkleSpeed + p.seed));
+        const r = p.size * depthScale * (0.55 + 0.45 * vortexIn);
+        tCtx.globalAlpha = appear * (0.28 + 0.72 * tw);
+        tCtx.drawImage(p.sprite, x - r, y - r, r * 2, r * 2);
+      }
+    }
+    tCtx.restore();
+  }
+
+  if (ribbonProg > 0.005) {
+    tCtx.save();
+    tCtx.globalCompositeOperation = 'lighter';
+    tCtx.lineCap = 'round';
+    tCtx.lineJoin = 'round';
+
+    const ribSpin = now * 0.00055;
+    const maxIdx = Math.floor(ribbonProg * (ribbonPts.length - 1));
+
+    for (let i = 1; i <= maxIdx; i++) {
+      const prev = ribbonPts[i - 1];
+      const curr = ribbonPts[i];
+      const a0 = prev.a + ribSpin;
+      const a1 = curr.a + ribSpin;
+      const x0 = cx + Math.cos(a0) * prev.rad;
+      const y0 = prev.y + Math.sin(a0) * prev.rad * 0.18;
+      const x1 = cx + Math.cos(a1) * curr.rad;
+      const y1 = curr.y + Math.sin(a1) * curr.rad * 0.18;
+
+      const zFront = 0.5 + 0.5 * Math.sin(a1);
+      const depthAlpha = 0.18 + 0.82 * zFront;
+      const taper = 1 - curr.u * 0.35;
+
+      tCtx.strokeStyle = `rgba(255, 120, 195, ${(0.24 * depthAlpha).toFixed(3)})`;
+      tCtx.lineWidth = (10 * taper) * (0.75 + 0.35 * zFront);
+      tCtx.beginPath(); tCtx.moveTo(x0, y0); tCtx.lineTo(x1, y1); tCtx.stroke();
+
+      tCtx.strokeStyle = `rgba(255, 195, 232, ${(0.52 * depthAlpha).toFixed(3)})`;
+      tCtx.lineWidth = 4.4 * taper;
+      tCtx.beginPath(); tCtx.moveTo(x0, y0); tCtx.lineTo(x1, y1); tCtx.stroke();
+
+      tCtx.strokeStyle = `rgba(255, 252, 255, ${(0.92 * depthAlpha).toFixed(3)})`;
+      tCtx.lineWidth = 1.7 * taper;
+      tCtx.beginPath(); tCtx.moveTo(x0, y0); tCtx.lineTo(x1, y1); tCtx.stroke();
+    }
+
+    for (let i = 0; i < ribbonSparks.length; i++) {
+      const sp = ribbonSparks[i];
+      if (sp.u > ribbonProg) continue;
+      const idx = Math.min(ribbonPts.length - 1, Math.floor(sp.u * (ribbonPts.length - 1)));
+      const rp = ribbonPts[idx];
+      const ang = rp.a + ribSpin;
+      const zFront = 0.5 + 0.5 * Math.sin(ang);
+      const sx = cx + Math.cos(ang) * (rp.rad + sp.offsetR);
+      const sy = rp.y + Math.sin(ang) * rp.rad * 0.18 + sp.offsetY;
+      const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.005 + sp.seed));
+      tCtx.globalAlpha = (0.2 + 0.8 * zFront) * tw;
+      tCtx.drawImage(sp.sprite, sx - sp.size, sy - sp.size, sp.size * 2, sp.size * 2);
+    }
+
+    if (ribbonProg < 0.995) {
+      const head = ribbonPts[maxIdx];
+      const ha = head.a + ribSpin;
+      const hx = cx + Math.cos(ha) * head.rad;
+      const hy = head.y + Math.sin(ha) * head.rad * 0.18;
+      const hr = 22;
+      tCtx.globalAlpha = 0.95;
+      tCtx.drawImage(cometHeadSprite, hx - hr, hy - hr, hr * 2, hr * 2);
+    }
+    tCtx.restore();
+  }
+
+  if (treeFormed > 0.35) {
+    const charmReveal = smooth((treeFormed - 0.35) / 0.65);
+    drawCrystalEnvelopeIcon(cx, baseY - 2, charmScale * 0.98 * charmReveal, charmReveal, now, t > 7.5, isHoveringCharm);
+  }
+
+  if (heartProg > 0) {
+    const heartY = baseY - treeH - Math.max(15, treeH * 0.052);
+    drawHeartTopper(cx, heartY, heartProg, now);
+  }
+}
+
+// ==================== VÒNG LẶP CHÍNH 60 FPS ====================
+let lastTime = performance.now();
+
+function renderSnowList(ctx2d, list, dt, now, color) {
+  ctx2d.fillStyle = color;
+  for (let i = 0; i < list.length; i++) {
+    const f = list[i];
+    f.y += f.vy * dt;
+    f.x += (f.vx + Math.sin(now * 0.0009 + f.p) * 10) * dt;
+    if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+    if (f.x < -8) f.x = W + 8;
+    if (f.x > W + 8) f.x = -8;
+    ctx2d.globalAlpha = f.a;
+    ctx2d.beginPath();
+    ctx2d.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx2d.fill();
+  }
+  ctx2d.globalAlpha = 1;
+}
+
+function renderNightSnow(dt, now) {
+  for (let i = 0; i < nightSnow.length; i++) {
+    const f = nightSnow[i];
+    f.y += f.vy * dt;
+    f.x += (f.vx + Math.sin(now * f.swaySpd + f.p) * f.swayAmp) * dt;
+    if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+    if (f.x < -10) f.x = W + 10;
+    if (f.x > W + 10) f.x = -10;
+
+    nCtx.globalAlpha = f.a;
+    if (f.glow) {
+      const sz = f.r * 2.6;
+      nCtx.drawImage(snowGlowSprite, f.x - sz, f.y - sz, sz * 2, sz * 2);
+    } else {
+      nCtx.fillStyle = '#f2f9ff';
+      nCtx.beginPath();
+      nCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      nCtx.fill();
+    }
+  }
+  nCtx.globalAlpha = 1;
+}
+
+function renderPenSparkles(dt) {
+  if (!penSparkles.length) return;
+  nCtx.save();
+  nCtx.globalCompositeOperation = 'lighter';
+  for (let i = penSparkles.length - 1; i >= 0; i--) {
+    const p = penSparkles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt * 1.45;
+    if (p.life <= 0) { penSparkles.splice(i, 1); continue; }
+    const r = p.size * p.life;
+    nCtx.globalAlpha = p.life * 0.9;
+    nCtx.drawImage(p.sprite, p.x - r, p.y - r, r * 2, r * 2);
+  }
+  nCtx.restore();
+}
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  if (activeScene === 1) {
+    srCtx.clearRect(0, 0, W, H);
+    renderSnowList(srCtx, redSnow, dt, now, '#ffffff');
+  } else if (activeScene === 2 || activeScene === 3) {
+    nCtx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < nightStars.length; i++) {
+      const s = nightStars[i];
+      nCtx.fillStyle = s.tint;
+      nCtx.globalAlpha = 0.2 + 0.72 * (0.5 + 0.5 * Math.sin(now * s.spd + s.p));
+      nCtx.beginPath();
+      nCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      nCtx.fill();
+    }
+    nCtx.globalAlpha = 1;
+
+    updateAndDrawMeteors(now, dt);
+    renderNightSnow(dt, now);
+    renderPenSparkles(dt);
+
+    if (textDissolveDust.length) {
+      nCtx.save();
+      nCtx.globalCompositeOperation = 'lighter';
+      for (let i = textDissolveDust.length - 1; i >= 0; i--) {
+        const d = textDissolveDust[i];
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        d.vx *= 0.98;
+        d.vy *= 0.98;
+        d.life -= d.decay * dt;
+        if (d.life <= 0) { textDissolveDust.splice(i, 1); continue; }
+        const r = d.size * d.life;
+        nCtx.globalAlpha = d.life;
+        nCtx.drawImage(d.sprite, d.x - r, d.y - r, r * 2, r * 2);
+      }
+      nCtx.restore();
+    }
+
+    updateOrbitPhotos(now);
+    renderPinkTree(now);
+    updateHandwriteAnimation(now);
+  } else if (activeScene === 4) {
+    csCtx.clearRect(0, 0, W, H);
+    renderSnowList(csCtx, cardSnow, dt, now, '#fff7fa');
+  }
+
+  requestAnimationFrame(tick);
+}
+
+resizeAll(true);
+window.addEventListener('resize', () => resizeAll(false));
+window.addEventListener('orientationchange', () => setTimeout(() => resizeAll(true), 220));
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
